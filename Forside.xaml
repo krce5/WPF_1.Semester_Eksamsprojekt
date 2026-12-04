@@ -21,7 +21,9 @@
         <Label Content="Antal børn" HorizontalAlignment="Left" Margin="65,462,0,0" VerticalAlignment="Top" Height="48" Width="108" FontSize="16"/>
         <Label Content="Start din bestilling: Indtast bordnummer" HorizontalAlignment="Center" Margin="0,407,0,0" VerticalAlignment="Top" Height="50" Width="350" FontSize="18"/>
         <TextBox x:Name="TXTBordNr" HorizontalAlignment="Left" Margin="325,464,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="175" Height="44"/>
-        <Button x:Name="KnapBegyndBestilling" Content="Begynd" HorizontalAlignment="Left" Margin="505,462,0,0" VerticalAlignment="Top" Height="48" Width="170" FontSize="24" Click="KnapBegyndBestilling_Click"/>
+        <Button x:Name="KnapBegyndBestilling" HorizontalAlignment="Left" Margin="505,462,0,0" VerticalAlignment="Top" Height="48" Width="170" FontSize="24" Click="KnapBegyndBestilling_Click">
+            <Button Content="Button"/>
+        </Button>
 
     </Grid>
 </Window>

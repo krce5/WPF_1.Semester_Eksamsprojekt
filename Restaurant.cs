@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Web;
 
 namespace WPF_1.Semester_Eksamsprojekt
 {
@@ -8,12 +9,14 @@ namespace WPF_1.Semester_Eksamsprojekt
     {
         public List<Bestilling> ListeBestilling = new List<Bestilling>();
         public List<Bord> ListeBord = new List<Bord>();
+        
 
         public bool TjekBordLedighed(string bordNr)
         {
             int i = 0;
 
             Bord bord;
+
 
             while (i<ListeBord.Count)
             {
@@ -31,5 +34,81 @@ namespace WPF_1.Semester_Eksamsprojekt
             return false;
 
         }
+
+        private Bord FindBord(string bordNr)
+        {
+            int i = 0;
+            Bord svar = null;
+
+            while(i<ListeBord.Count)
+            {
+                Bord bord = ListeBord[i];
+                int INTbordNr = Int32.Parse(bordNr);
+
+                if (bord.bordNr == INTbordNr)
+                {
+                    svar = bord;
+                }
+                i++;
+            }
+            return svar;
+        }
+
+        public bool ReserverBord(string bordNr)
+        {
+            Bord bordet = null;
+            int i = 0;
+            bool svar = true;
+
+            while(i<ListeBord.Count)
+            {
+                Bord bord = ListeBord[i];
+                int INTbordNr = Int32.Parse(bordNr);
+                if (bord.bordNr == INTbordNr && bord.ledig == true)
+                {
+                    bord.ledig = false;
+                    svar = false;
+                }
+                i++;
+            }
+            return svar;
+        }
+
+        public Bestilling OpretBestilling(string AntalVoksne, string AntalBørn, string bordNr)
+        {
+            Bestilling bestilling1 = new Bestilling();
+            Bord bord = new Bord();
+            int bestillingsNr = BestillingsNr();
+            int antalVoksne = Int32.Parse(AntalVoksne);
+            int antalBørn = Int32.Parse(AntalBørn);
+            int BordNr = Int32.Parse(bordNr);
+            bestilling1.antalVoksne = antalVoksne;
+            bestilling1.antalBørn = antalBørn;
+            bord.bordNr = BordNr;
+            //bestilling1.bord.bordNr = BordNr;
+            bestilling1.bestillingsNr = bestillingsNr;
+            //tilføj til liste
+            ListeBestilling.Add(bestilling1);
+            return bestilling1;
+        }
+
+        private int BestillingsNr()
+        {
+            Random random = new Random();
+            int svar = random.Next(1,2000);
+            return svar;
+        }
+
+        public bool StartBestilling(string AntalVoksne, string AntalBørn, string bordNr) //Husk at converte til int
+        {
+            bool svarsvar = true;
+            bool svar = TjekBordLedighed(bordNr);
+            Bord bord = FindBord(bordNr);
+            bool svarRes = ReserverBord(bordNr);
+            Bestilling bestilling = OpretBestilling(AntalVoksne, AntalBørn, bordNr);
+            return svarsvar;
+        }
+
+
     }
 }
