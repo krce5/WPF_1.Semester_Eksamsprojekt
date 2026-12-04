@@ -41,17 +41,22 @@ namespace WPF_1.Semester_Eksamsprojekt
         private void KnapBegyndBestilling_Click(object sender, RoutedEventArgs e)
         {
             string kundensBordNr = TXTBordNr.Text;
-            bool svar = restaurant.TjekBordLedighed(kundensBordNr);
+            
 
-            if(svar == true)
+            string AntalBørn = TXTAntalBørn.Text;
+            string AntalVoksne = TXTAntalVoksne.Text;
+           
+            bool test = restaurant.StartBestilling(AntalVoksne, AntalBørn, kundensBordNr);
+
+            if(test)
             {
-                LBLPriser.Content = "JA :)";
+                LBLPriser.Content = "gå hjem nu"; //alle giver dette FIX!!!!!!!!!!!!!
+                
             }
             else
             {
-                LBLPriser.Content = "NEJ :(";
+                LBLPriser.Content = "putrhtrjhhha";
             }
-
         }
     }
 }
