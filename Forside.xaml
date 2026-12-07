@@ -9,8 +9,8 @@
     <Grid>
         <Rectangle HorizontalAlignment="Left" Height="164" Margin="540,0,0,0" Stroke="Black" VerticalAlignment="Center" Width="400" Fill="Beige"/>
         <Rectangle HorizontalAlignment="Left" Height="164" Margin="65,0,0,0" Stroke="Black" VerticalAlignment="Center" Width="400" Fill="Beige"/>
-        <Button x:Name="KnapKøkken" Content="Køkken" HorizontalAlignment="Left" Margin="891,10,0,0" VerticalAlignment="Top" Height="46" Width="99" FontSize="24"/>
-        <Button x:Name="KnapKasse" Content="Kasse" HorizontalAlignment="Left" Margin="787,10,0,0" VerticalAlignment="Top" Height="46" Width="99" FontSize="24"/>
+        <Button x:Name="KnapKøkken" Content="Køkken" HorizontalAlignment="Left" Margin="891,10,0,0" VerticalAlignment="Top" Height="46" Width="99" FontSize="24" Click="KnapKøkken_Click"/>
+        <Button x:Name="KnapKasse" Content="Kasse" HorizontalAlignment="Left" Margin="787,10,0,0" VerticalAlignment="Top" Height="46" Width="99" FontSize="24" Click="KnapKasse_Click"/>
         <Label x:Name="LBLVelkommen" Content="Velkommen til" HorizontalAlignment="Center" Margin="0,20,0,0" VerticalAlignment="Top" Width="205" Height="67" FontSize="30"/>
         <Image x:Name="BilledeLogo" HorizontalAlignment="Left" Height="68" Margin="344,92,0,0" VerticalAlignment="Top" Width="308"/>
         <Label x:Name="LBLPriser" Content="" HorizontalAlignment="Left" Margin="65,0,0,0" VerticalAlignment="Center" Height="164" Width="400"/>

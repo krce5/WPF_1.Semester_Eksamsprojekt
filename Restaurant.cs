@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO.Packaging;
+using System.Security.RightsManagement;
 using System.Text;
 using System.Web;
 
@@ -9,8 +11,9 @@ namespace WPF_1.Semester_Eksamsprojekt
     {
         public List<Bestilling> ListeBestilling = new List<Bestilling>();
         public List<Bord> ListeBord = new List<Bord>();
+        public List<Medarbejder> ListeMedarbejder = new List<Medarbejder>();
         
-
+        
         public bool TjekBordLedighed(string bordNr)
         {
             int i = 0;
@@ -118,6 +121,68 @@ namespace WPF_1.Semester_Eksamsprojekt
             
         }
 
+        public bool TjekLogInd(string brugernavn, string adgangskode)
+        {
+            string Brugernavn = brugernavn;
+            string Adgangskode = adgangskode;
+            bool svar = false;
+            Medarbejder medarbejder;
+            int i = 0;
+
+            while(i < ListeMedarbejder.Count)
+            {
+                medarbejder = ListeMedarbejder[i];
+                if(medarbejder.brugernavn == Brugernavn && medarbejder.adgangskode == Adgangskode)
+                {
+                    svar = true;
+                    return svar;
+                }
+
+                i++;
+            }
+            return svar;
+        }
+
+        public int TjekType(string brugernavn, string adgangskode)
+        {
+            Medarbejder medarbejder;
+            string Brugernavn = brugernavn;
+            string Adgangskode = adgangskode;
+            int svar = 0;
+            int i = 0;
+            while(i<ListeMedarbejder.Count)
+            {
+                medarbejder = ListeMedarbejder[i];
+                if (medarbejder.brugernavn == Brugernavn && medarbejder.adgangskode == Adgangskode)
+                {
+                    svar = medarbejder.type;
+                    return svar;
+                }
+                
+                i++;
+            }
+            return svar;
+        }
+
+        public int LogInd(string brugernavn, string adgangskode)
+        {
+            //Medarbejder medarbejder = new Medarbejder();
+            int svar = 0;
+            string Brugernavn = brugernavn;
+            string Adgangskode = adgangskode;
+            bool ErLoggetInd = TjekLogInd(Brugernavn, Adgangskode);
+
+            if(ErLoggetInd == true)
+            {
+                int tjektype = TjekType(Brugernavn, Adgangskode);
+                svar = tjektype;
+                return svar;
+            }
+            else
+            {
+                return svar;
+            }
+        }
 
     }
 }

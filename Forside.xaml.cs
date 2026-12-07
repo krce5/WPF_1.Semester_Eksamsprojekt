@@ -17,6 +17,7 @@ namespace WPF_1.Semester_Eksamsprojekt
     public partial class Forside : Window
     {
         Restaurant restaurant = new Restaurant();
+        
 
         public Forside()
         {
@@ -35,6 +36,23 @@ namespace WPF_1.Semester_Eksamsprojekt
             restaurant.ListeBord.Add(b1);
             restaurant.ListeBord.Add(b2);
             restaurant.ListeBord.Add(b3);
+
+            Medarbejder m1 = new Medarbejder();
+            m1.brugernavn = "Carlos";
+            m1.adgangskode = "123";
+            m1.type = 1;
+            Medarbejder m2 = new Medarbejder();
+            m2.brugernavn = "Svend";
+            m2.adgangskode = "456";
+            m2.type = 2;
+            Medarbejder m3 = new Medarbejder();
+            m3.brugernavn = "Hanne";
+            m3.adgangskode = "789";
+            m3.type = 3;
+
+            restaurant.ListeMedarbejder.Add(m1);
+            restaurant.ListeMedarbejder.Add(m2);
+            restaurant.ListeMedarbejder.Add(m3);
 
         }
 
@@ -57,6 +75,20 @@ namespace WPF_1.Semester_Eksamsprojekt
             {
                 LBLPriser.Content = "putrhtrjhhha";
             }
+        }
+
+        private void KnapKasse_Click(object sender, RoutedEventArgs e)
+        {
+            Log_Ind logind = new Log_Ind(restaurant);
+            logind.Show();
+            this.Close();
+        }
+
+        private void KnapKøkken_Click(object sender, RoutedEventArgs e)
+        {
+            Log_Ind logind = new Log_Ind(restaurant);
+            logind.Show();
+            this.Close();
         }
     }
 }
