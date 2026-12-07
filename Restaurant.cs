@@ -14,7 +14,7 @@ namespace WPF_1.Semester_Eksamsprojekt
         public bool TjekBordLedighed(string bordNr)
         {
             int i = 0;
-
+            bool svar = false;
             Bord bord;
 
 
@@ -25,13 +25,14 @@ namespace WPF_1.Semester_Eksamsprojekt
                 //bord.bordNr = INTbordNr;
 
                 if(bord.bordNr == INTbordNr && bord.ledig == true)
-                { 
-                    return true;
+                {
+                    svar = true;
+                    return svar;
                 }
                 
                 i++;
             }
-            return false;
+            return svar;
 
         }
 
@@ -64,7 +65,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             {
                 Bord bord = ListeBord[i];
                 int INTbordNr = Int32.Parse(bordNr);
-                if (bord.bordNr == INTbordNr && bord.ledig == true)
+                if (bord.bordNr == INTbordNr)
                 {
                     bord.ledig = false;
                     svar = false;
@@ -99,14 +100,22 @@ namespace WPF_1.Semester_Eksamsprojekt
             return svar;
         }
 
-        public bool StartBestilling(string AntalVoksne, string AntalBørn, string bordNr) //Husk at converte til int
+        public bool StartBestilling(string AntalVoksne, string AntalBørn, string bordNr)
         {
             bool svarsvar = true;
             bool svar = TjekBordLedighed(bordNr);
-            Bord bord = FindBord(bordNr);
-            bool svarRes = ReserverBord(bordNr);
-            Bestilling bestilling = OpretBestilling(AntalVoksne, AntalBørn, bordNr);
-            return svarsvar;
+            if(svar == true)
+            {
+                Bord bord = FindBord(bordNr);
+                bool svarRes = ReserverBord(bordNr);
+                Bestilling bestilling = OpretBestilling(AntalVoksne, AntalBørn, bordNr);
+                return svarsvar;
+            }
+            else
+            {
+                return false;
+            }
+            
         }
 
 
