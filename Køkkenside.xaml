@@ -1,0 +1,13 @@
+﻿<Window x:Class="WPF_1.Semester_Eksamsprojekt.Køkkenside"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPF_1.Semester_Eksamsprojekt"
+        mc:Ignorable="d"
+        Title="Køkkenside" Height="450" Width="800">
+    <Grid>
+        <Label x:Name="LblKøkken" Content="Køkken" HorizontalAlignment="Left" Margin="301,0,0,0" VerticalAlignment="Center" Width="132"/>
+
+    </Grid>
+</Window>

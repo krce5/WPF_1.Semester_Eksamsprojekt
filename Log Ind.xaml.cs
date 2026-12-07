@@ -1,0 +1,53 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+
+namespace WPF_1.Semester_Eksamsprojekt
+{
+    /// <summary>
+    /// Interaction logic for Log_Ind.xaml
+    /// </summary>
+    public partial class Log_Ind : Window
+    {
+        private Restaurant restaurant;
+        private string brugernavn = "";
+        private string adgangskode = "";
+        private int type;
+        public Log_Ind(Restaurant restaurant)
+        {
+            InitializeComponent();
+            this.restaurant = restaurant;
+        }
+
+        private void KnapLogInd_Click(object sender, RoutedEventArgs e)
+        {
+            string Brugernavn = TxtBrugernavn.Text;
+            string Adgangskode = TxtAdgangskode.Text;
+            int Type = restaurant.LogInd(Brugernavn, Adgangskode);
+            if (Type == 1)
+            {
+                Køkkenside køkkenside = new Køkkenside();
+                køkkenside.Show();
+
+            }
+            else if (Type == 2)
+            {
+                Kasseside kasseside = new Kasseside();
+                kasseside.Show();
+            }
+            else 
+            {
+                LblFejlBesked.Content = "Forkert brugernavn eller adgangskode!";
+            }
+            
+        }
+    }
+}
