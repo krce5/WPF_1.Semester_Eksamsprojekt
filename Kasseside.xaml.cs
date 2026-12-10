@@ -21,5 +21,5 @@ namespace WPF_1.Semester_Eksamsprojekt
         {
             InitializeComponent();
         }
-    }
+
 }
