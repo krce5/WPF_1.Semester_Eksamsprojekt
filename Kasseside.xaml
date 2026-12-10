@@ -7,7 +7,188 @@
         mc:Ignorable="d"
         Title="Kasseside" Height="450" Width="800">
     <Grid>
-        <Label x:Name="LblKasse" Content="Kasse" HorizontalAlignment="Left" Margin="295,231,0,0" VerticalAlignment="Top" Width="153"/>
+        <Label x:Name="LblBordoversigt" Content="Bordoversigt" HorizontalAlignment="Left" Margin="480,10,0,0" VerticalAlignment="Top" Width="153"/>
+        <Button x:Name="KnapBord1" Content="1" HorizontalAlignment="Left" Margin="23,76,0,0" VerticalAlignment="Top"
+                Width="60" Height="60">
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Ellipse Fill="SteelBlue" Stroke="Black" StrokeThickness="2"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button x:Name="KnapBord15" Content="15" HorizontalAlignment="Left" Margin="340,311,0,0" VerticalAlignment="Top"
+            Width="60" Height="60">
+            <Button.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <Ellipse Fill="SteelBlue" Stroke="Black" StrokeThickness="2"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button x:Name="KnapBord14" Content="14" HorizontalAlignment="Left" Margin="265,311,0,0" VerticalAlignment="Top"
+            Width="60" Height="60">
+            <Button.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <Ellipse Fill="SteelBlue" Stroke="Black" StrokeThickness="2"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button x:Name="KnapBord13" Content="13" HorizontalAlignment="Left" Margin="183,311,0,0" VerticalAlignment="Top"
+            Width="60" Height="60">
+            <Button.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <Ellipse Fill="SteelBlue" Stroke="Black" StrokeThickness="2"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button x:Name="KnapBord12" Content="12" HorizontalAlignment="Left" Margin="104,311,0,0" VerticalAlignment="Top"
+            Width="60" Height="60">
+            <Button.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <Ellipse Fill="SteelBlue" Stroke="Black" StrokeThickness="2"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button x:Name="KnapBord11" Content="11" HorizontalAlignment="Left" Margin="23,311,0,0" VerticalAlignment="Top"
+            Width="60" Height="60">
+            <Button.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <Ellipse Fill="SteelBlue" Stroke="Black" StrokeThickness="2"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button x:Name="KnapBord10" Content="10" HorizontalAlignment="Left" Margin="340,0,0,0" VerticalAlignment="Center"
+            Width="60" Height="60">
+            <Button.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <Ellipse Fill="SteelBlue" Stroke="Black" StrokeThickness="2"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button x:Name="KnapBord9" Content="9" HorizontalAlignment="Left" Margin="265,0,0,0" VerticalAlignment="Center"
+            Width="60" Height="60">
+            <Button.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <Ellipse Fill="SteelBlue" Stroke="Black" StrokeThickness="2"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button x:Name="KnapBord8" Content="8" HorizontalAlignment="Left" Margin="183,0,0,0" VerticalAlignment="Center"
+            Width="60" Height="60">
+            <Button.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <Ellipse Fill="SteelBlue" Stroke="Black" StrokeThickness="2"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button x:Name="KnapBord7" Content="7" HorizontalAlignment="Left" Margin="104,0,0,0" VerticalAlignment="Center"
+            Width="60" Height="60">
+            <Button.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <Ellipse Fill="SteelBlue" Stroke="Black" StrokeThickness="2"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button x:Name="KnapBord6" Content="6" HorizontalAlignment="Left" Margin="23,0,0,0" VerticalAlignment="Center"
+            Width="60" Height="60">
+            <Button.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <Ellipse Fill="SteelBlue" Stroke="Black" StrokeThickness="2"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button x:Name="KnapBord4" Content="4" HorizontalAlignment="Left" Margin="265,76,0,0" VerticalAlignment="Top"
+            Width="60" Height="60">
+            <Button.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <Ellipse Fill="SteelBlue" Stroke="Black" StrokeThickness="2"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button x:Name="KnapBord5" Content="5" HorizontalAlignment="Left" Margin="340,76,0,0" VerticalAlignment="Top"
+            Width="60" Height="60">
+            <Button.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <Ellipse Fill="SteelBlue" Stroke="Black" StrokeThickness="2"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button x:Name="KnapBord3" Content="3" HorizontalAlignment="Left" Margin="183,76,0,0" VerticalAlignment="Top"
+            Width="60" Height="60">
+            <Button.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <Ellipse Fill="SteelBlue" Stroke="Black" StrokeThickness="2"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button x:Name="KnapBord2" Content="2" HorizontalAlignment="Left" Margin="104,76,0,0" VerticalAlignment="Top"
+            Width="60" Height="60">
+            <Button.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Grid>
+                        <Ellipse Fill="SteelBlue" Stroke="Black" StrokeThickness="2"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button x:Name="KnapLogUd" Content="Log Ud" HorizontalAlignment="Left" Margin="37,16,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5" Width="95" Height="35">
+            <Button.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform/>
+                    <RotateTransform Angle="0.166"/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </Button.RenderTransform>
+        </Button>
+        <Image x:Name="ImageLogo" HorizontalAlignment="Left" Height="39" Margin="213,10,0,0" VerticalAlignment="Top" Width="214"/>
+        <ListBox d:ItemsSource="{d:SampleData ItemCount=5}" Margin="480,106,22,93"/>
+        <Label x:Name="LblSamletPris" Content="Samlet pris:" HorizontalAlignment="Left" Margin="558,346,0,0" VerticalAlignment="Top" Width="142" Height="33"/>
+        <Button x:Name="KnapBetal" Content="Betal" HorizontalAlignment="Left" Margin="566,387,0,0" VerticalAlignment="Top" Height="37" Width="126" Click="Button_Click"/>
+        <Label x:Name="LblVoksneBørnTid" Content="" HorizontalAlignment="Left" Margin="480,41,0,0" VerticalAlignment="Top" Width="298" Height="60"/>
+        <Label x:Name="LBLFeedback" Content="Label" HorizontalAlignment="Left" Margin="83,406,0,0" VerticalAlignment="Top" Width="212"/>
 
     </Grid>
 </Window>
