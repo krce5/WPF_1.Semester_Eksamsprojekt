@@ -17,9 +17,19 @@ namespace WPF_1.Semester_Eksamsprojekt
     /// </summary>
     public partial class Kasseside : Window
     {
-        public Kasseside()
+        Restaurant restaurant;
+        public Kasseside(Restaurant restaurant, string bordNr)
         {
             InitializeComponent();
+            this.restaurant = restaurant;
+            
         }
 
+        private void KnapBord1_Click(object sender, RoutedEventArgs e)
+        {
+            string knapBordNr = "1";
+            Bord bord = restaurant.FindBord(bordNr);          
+
+        }
+    }
 }

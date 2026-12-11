@@ -39,7 +39,7 @@ namespace WPF_1.Semester_Eksamsprojekt
 
         }
 
-        private Bord FindBord(string bordNr)
+        public Bord FindBord(string bordNr)
         {
             int i = 0;
             Bord svar = null;
@@ -184,5 +184,36 @@ namespace WPF_1.Semester_Eksamsprojekt
             }
         }
 
+        public Bord HentBord(string KnapNr)
+        {
+            Bord bord;
+            
+            return bord;
+
+
+        }
+        public string FindBordNR(string KnapBordNr)
+        {
+            int i = 0;
+            string svar = "";
+            int knapBordNr = Int32.Parse(KnapBordNr);
+
+            Bord bord;
+
+            while (i<ListeBord.Count)
+            {
+                bord = ListeBord[i];
+                if(bord.bordNr == knapBordNr)
+                {
+                    string knapbordNr;
+                    knapbordNr = Convert.ToString(knapBordNr);
+                    svar = knapbordNr;
+                    return svar;
+                }
+                i++;
+            }
+            
+            return svar;
+        }
     }
 }

@@ -9,7 +9,7 @@
     <Grid>
         <Label x:Name="LblBordoversigt" Content="Bordoversigt" HorizontalAlignment="Left" Margin="480,10,0,0" VerticalAlignment="Top" Width="153"/>
         <Button x:Name="KnapBord1" Content="1" HorizontalAlignment="Left" Margin="23,76,0,0" VerticalAlignment="Top"
-                Width="60" Height="60">
+                Width="60" Height="60" Click="KnapBord1_Click">
             <Button.Template>
                 <ControlTemplate TargetType="Button">
                     <Grid>
