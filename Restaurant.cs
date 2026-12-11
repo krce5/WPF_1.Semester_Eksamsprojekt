@@ -184,14 +184,6 @@ namespace WPF_1.Semester_Eksamsprojekt
             }
         }
 
-        public Bord HentBord(string KnapNr)
-        {
-            Bord bord;
-            
-            return bord;
-
-
-        }
         public string FindBordNR(string KnapBordNr)
         {
             int i = 0;

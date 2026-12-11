@@ -36,12 +36,14 @@ namespace WPF_1.Semester_Eksamsprojekt
             {
                 Køkkenside køkkenside = new Køkkenside();
                 køkkenside.Show();
+                this.Close();
 
             }
             else if (Type == 2)
             {
-                Kasseside kasseside = new Kasseside();
+                Kasseside kasseside = new Kasseside(restaurant);
                 kasseside.Show();
+                this.Close();
             }
             else 
             {
