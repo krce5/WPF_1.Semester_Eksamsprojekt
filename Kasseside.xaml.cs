@@ -18,7 +18,7 @@ namespace WPF_1.Semester_Eksamsprojekt
     public partial class Kasseside : Window
     {
         Restaurant restaurant;
-        public Kasseside(Restaurant restaurant, string bordNr)
+        public Kasseside(Restaurant restaurant)
         {
             InitializeComponent();
             this.restaurant = restaurant;
@@ -27,9 +27,20 @@ namespace WPF_1.Semester_Eksamsprojekt
 
         private void KnapBord1_Click(object sender, RoutedEventArgs e)
         {
-            string knapBordNr = "1";
-            Bord bord = restaurant.FindBord(bordNr);          
-
+            bool findledighed = false;
+            string knapNr = "1";
+            string GemBordNr = restaurant.FindBordNR(knapNr);
+            bool bordLedighed = restaurant.TjekBordLedighed(knapNr);
+            LBLbord1.Content = "ledighed: " + bordLedighed;
+            
+        }
+        private void KnapBord3_Click(object sender, RoutedEventArgs e)
+        {
+            bool findledighed = false;
+            string knapNr = "3";
+            string GemBordNr = restaurant.FindBordNR(knapNr);
+            bool bordLedighed = restaurant.TjekBordLedighed(knapNr);
+            LBLbord3.Content = "ledighed: " + bordLedighed;
         }
     }
 }
