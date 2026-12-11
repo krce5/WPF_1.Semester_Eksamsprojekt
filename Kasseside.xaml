@@ -190,7 +190,7 @@
         <Image x:Name="ImageLogo" HorizontalAlignment="Left" Height="39" Margin="213,10,0,0" VerticalAlignment="Top" Width="214" Grid.ColumnSpan="2"/>
         <ListBox d:ItemsSource="{d:SampleData ItemCount=5}" Margin="101,106,22,93" Grid.Column="1"/>
         <Label x:Name="LblSamletPris" Content="Samlet pris:" HorizontalAlignment="Left" Margin="179,346,0,0" VerticalAlignment="Top" Width="142" Height="33" Grid.Column="1"/>
-        <Button x:Name="KnapBetal" Content="Betal" HorizontalAlignment="Left" Margin="187,387,0,0" VerticalAlignment="Top" Height="37" Width="126" Click="KnapBetal_Click" Grid.Column="1" />
+        <Button x:Name="KnapBetal" Content="Betal" HorizontalAlignment="Left" Margin="187,387,0,0" VerticalAlignment="Top" Height="37" Width="126"  Grid.Column="1" />
         <Label x:Name="LblVoksneBørnTid" Content="" HorizontalAlignment="Left" Margin="101,41,0,0" VerticalAlignment="Top" Width="298" Height="60" Grid.Column="1"/>
         <Label x:Name="LBLbord1" Content="Label" HorizontalAlignment="Left" Margin="23,144,0,0" VerticalAlignment="Top" Width="141"/>
         <Label x:Name="LBLbord3" Content="Label" HorizontalAlignment="Left" Margin="190,144,0,0" VerticalAlignment="Top" Width="157"/>
