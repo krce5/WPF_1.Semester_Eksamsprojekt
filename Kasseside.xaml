@@ -133,8 +133,7 @@
                 </ControlTemplate>
             </Button.Template>
         </Button>
-        <Button x:Name="KnapBord4" Content="4" HorizontalAlignment="Left" Margin="265,76,0,0" VerticalAlignment="Top"
-            Width="60" Height="60">
+        <Button x:Name="KnapBord4" Content="4" Margin="265,76,54,0" VerticalAlignment="Top" Height="60" Click="KnapBord4_Click">
             <Button.Template>
                 <ControlTemplate TargetType="{x:Type Button}">
                     <Grid>
@@ -145,7 +144,7 @@
             </Button.Template>
         </Button>
         <Button x:Name="KnapBord5" Content="5" HorizontalAlignment="Left" Margin="340,76,0,0" VerticalAlignment="Top"
-            Width="60" Height="60" Grid.ColumnSpan="2">
+            Width="60" Height="60" Grid.ColumnSpan="2" Click="KnapBord5_Click">
             <Button.Template>
                 <ControlTemplate TargetType="{x:Type Button}">
                     <Grid>
@@ -167,7 +166,7 @@
             </Button.Template>
         </Button>
         <Button x:Name="KnapBord2" Content="2" HorizontalAlignment="Left" Margin="104,76,0,0" VerticalAlignment="Top"
-            Width="60" Height="60">
+            Width="60" Height="60" Click="KnapBord2_Click">
             <Button.Template>
                 <ControlTemplate TargetType="{x:Type Button}">
                     <Grid>
@@ -191,7 +190,7 @@
         <ListBox d:ItemsSource="{d:SampleData ItemCount=5}" Margin="101,106,22,93" Grid.Column="1"/>
         <Label x:Name="LblSamletPris" Content="Samlet pris:" HorizontalAlignment="Left" Margin="179,346,0,0" VerticalAlignment="Top" Width="142" Height="33" Grid.Column="1"/>
         <Button x:Name="KnapBetal" Content="Betal" HorizontalAlignment="Left" Margin="187,387,0,0" VerticalAlignment="Top" Height="37" Width="126"  Grid.Column="1" />
-        <Label x:Name="LblVoksneBørnTid" Content="" HorizontalAlignment="Left" Margin="101,41,0,0" VerticalAlignment="Top" Width="298" Height="60" Grid.Column="1"/>
+        <Label x:Name="LblBordStatus" Content="" HorizontalAlignment="Left" Margin="101,41,0,0" VerticalAlignment="Top" Width="298" Height="60" Grid.Column="1"/>
         <Label x:Name="LBLbord1" Content="Label" HorizontalAlignment="Left" Margin="23,144,0,0" VerticalAlignment="Top" Width="141"/>
         <Label x:Name="LBLbord3" Content="Label" HorizontalAlignment="Left" Margin="190,144,0,0" VerticalAlignment="Top" Width="157"/>
         <Button x:Name="KnapGenindlæs" Content="Genindlæs" HorizontalAlignment="Left" Margin="23,21,0,0" VerticalAlignment="Top" Width="131"/>

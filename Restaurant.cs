@@ -5,16 +5,18 @@ using System.Security.RightsManagement;
 using System.Text;
 using System.Web;
 
+//Mobprogrammering: vi har kodet alt sammen.
+//Navnene i kommentarerne repræsentere personen, der har skrivet koden.
 namespace WPF_1.Semester_Eksamsprojekt
 {
-    public class Restaurant
+    public class Restaurant //Bastian
     {
         public List<Bestilling> ListeBestilling = new List<Bestilling>();
         public List<Bord> ListeBord = new List<Bord>();
         public List<Medarbejder> ListeMedarbejder = new List<Medarbejder>();
         
         
-        public bool TjekBordLedighed(string bordNr)
+        public bool TjekBordLedighed(string bordNr) //Bastian
         {
             int i = 0;
             bool svar = false;
@@ -39,7 +41,7 @@ namespace WPF_1.Semester_Eksamsprojekt
 
         }
 
-        public Bord FindBord(string bordNr)
+        public Bord FindBord(string bordNr) //Tobias
         {
             int i = 0;
             Bord svar = null;
@@ -58,7 +60,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             return svar;
         }
 
-        public bool ReserverBord(string bordNr)
+        public bool ReserverBord(string bordNr) //Bastian 
         {
             Bord bordet = null;
             int i = 0;
@@ -78,7 +80,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             return svar;
         }
 
-        public Bestilling OpretBestilling(string AntalVoksne, string AntalBørn, string bordNr)
+        public Bestilling OpretBestilling(string AntalVoksne, string AntalBørn, string bordNr) //Bastian
         {
             Bestilling bestilling1 = new Bestilling();
             Bord bord = new Bord();
@@ -96,14 +98,14 @@ namespace WPF_1.Semester_Eksamsprojekt
             return bestilling1;
         }
 
-        private int BestillingsNr()
+        private int BestillingsNr() //Bastian
         {
             Random random = new Random();
             int svar = random.Next(1,2000);
             return svar;
         }
 
-        public bool StartBestilling(string AntalVoksne, string AntalBørn, string bordNr)
+        public bool StartBestilling(string AntalVoksne, string AntalBørn, string bordNr) //Bastian
         {
             bool svarsvar = true;
             bool svar = TjekBordLedighed(bordNr);
@@ -121,7 +123,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             
         }
 
-        public bool TjekLogInd(string brugernavn, string adgangskode)
+        public bool TjekLogInd(string brugernavn, string adgangskode) //Bastian
         {
             string Brugernavn = brugernavn;
             string Adgangskode = adgangskode;
@@ -143,7 +145,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             return svar;
         }
 
-        public int TjekType(string brugernavn, string adgangskode)
+        public int TjekType(string brugernavn, string adgangskode) //Maren
         {
             Medarbejder medarbejder;
             string Brugernavn = brugernavn;
@@ -164,7 +166,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             return svar;
         }
 
-        public int LogInd(string brugernavn, string adgangskode)
+        public int LogInd(string brugernavn, string adgangskode) //Maren
         {
             //Medarbejder medarbejder = new Medarbejder();
             int svar = 0;
@@ -184,7 +186,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             }
         }
 
-        public string FindBordNR(string KnapBordNr)
+        public string FindBordNR(string KnapBordNr) //Tobias
         {
             int i = 0;
             string svar = "";

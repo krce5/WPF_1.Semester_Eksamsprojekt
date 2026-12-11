@@ -9,6 +9,9 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
+//Mobprogrammering: vi har kodet alt sammen.
+//Navnene i kommentarerne repræsentere personen, der har skrivet koden.
+
 namespace WPF_1.Semester_Eksamsprojekt
 {
     /// <summary>
@@ -19,7 +22,7 @@ namespace WPF_1.Semester_Eksamsprojekt
         Restaurant restaurant = new Restaurant();
         
 
-        public Forside()
+        public Forside() //Bastian
         {
             InitializeComponent();
 
@@ -32,10 +35,18 @@ namespace WPF_1.Semester_Eksamsprojekt
             Bord b3 = new Bord();
             b3.bordNr = 3;
             b3.ledig = false;
+            Bord b4 = new Bord();
+            b4.bordNr = 4;
+            b4.ledig = true;
+            Bord b5 = new Bord();
+            b5.bordNr = 5;
+            b5.ledig = true;
 
             restaurant.ListeBord.Add(b1);
             restaurant.ListeBord.Add(b2);
             restaurant.ListeBord.Add(b3);
+            restaurant.ListeBord.Add(b4);
+            restaurant.ListeBord.Add(b5);
 
             Medarbejder m1 = new Medarbejder();
             m1.brugernavn = "Carlos";
@@ -56,7 +67,7 @@ namespace WPF_1.Semester_Eksamsprojekt
 
         }
 
-        private void KnapBegyndBestilling_Click(object sender, RoutedEventArgs e)
+        private void KnapBegyndBestilling_Click(object sender, RoutedEventArgs e) //Bastian
         {
             string kundensBordNr = TXTBordNr.Text;
             
@@ -68,7 +79,7 @@ namespace WPF_1.Semester_Eksamsprojekt
 
             if(test)
             {
-                LBLPriser.Content = "gå hjem nu"; //alle giver dette FIX!!!!!!!!!!!!!
+                LBLPriser.Content = "gå hjem nu";
                 
             }
             else
@@ -77,14 +88,14 @@ namespace WPF_1.Semester_Eksamsprojekt
             }
         }
 
-        private void KnapKasse_Click(object sender, RoutedEventArgs e)
+        private void KnapKasse_Click(object sender, RoutedEventArgs e) //Maren
         {
             Log_Ind logind = new Log_Ind(restaurant);
             logind.Show();
             this.Close();
         }
 
-        private void KnapKøkken_Click(object sender, RoutedEventArgs e)
+        private void KnapKøkken_Click(object sender, RoutedEventArgs e) //Maren
         {
             Log_Ind logind = new Log_Ind(restaurant);
             logind.Show();

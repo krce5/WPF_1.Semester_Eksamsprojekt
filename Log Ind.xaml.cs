@@ -10,6 +10,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
+//Mobprogrammering: vi har kodet alt sammen.
+//Navnene i kommentarerne repræsentere personen, der har skrivet koden.
+//Bastian
 namespace WPF_1.Semester_Eksamsprojekt
 {
     /// <summary>
