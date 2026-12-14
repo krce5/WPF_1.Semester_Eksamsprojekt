@@ -95,9 +95,9 @@ namespace WPF_1.Semester_Eksamsprojekt
             bestilling1.antalVoksne = antalVoksne;
             bestilling1.antalBørn = antalBørn;
             bord.bordNr = BordNr;
-            //bestilling1.bord.bordNr = BordNr;
+            bestilling1.bord = bord; //vi havde glemt at lave denne reference, så der manglede et forbindelse mellem bord og bestillingen
+            bestilling1.bord.bordNr = BordNr;
             bestilling1.bestillingsNr = bestillingsNr;
-            //tilføj til liste
             ListeBestilling.Add(bestilling1);
             return bestilling1;
         }

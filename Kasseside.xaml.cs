@@ -34,8 +34,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             string GemBordNr = restaurant.FindBordNR(knapNr);
             bool bordLedighed = restaurant.TjekBordLedighed(knapNr);
 
-            LblBordStatus.Content = "Bord: " + knapNr + " Status: " + bordLedighed;
-            
+            LblBordStatus.Content = "Bord: " + knapNr + " Status: " + bordLedighed;   
         }
    
 
