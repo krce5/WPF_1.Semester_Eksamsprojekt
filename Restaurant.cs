@@ -212,7 +212,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             return svar;
         }
 
-        public int FindRetternesID(int knapID)
+        public int FindRetternesID(int knapID) //Kristine
         {
             int svar = 0;
             int i = 0;
@@ -230,7 +230,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             return svar;
         }
 
-        public List<Retter> Filter(int knapID)
+        public List<Retter> Filter(int knapID) //Kristine
         {
             Retter retter = new Retter();
             List<Retter> ListeFilterMenu = new List<Retter>();
