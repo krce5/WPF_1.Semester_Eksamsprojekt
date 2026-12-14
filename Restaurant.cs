@@ -14,6 +14,9 @@ namespace WPF_1.Semester_Eksamsprojekt
         public List<Bestilling> ListeBestilling = new List<Bestilling>();
         public List<Bord> ListeBord = new List<Bord>();
         public List<Medarbejder> ListeMedarbejder = new List<Medarbejder>();
+
+        public List<Retter> ListeRetter = new List<Retter>();
+
         
         
         public bool TjekBordLedighed(string bordNr) //Bastian
@@ -206,8 +209,43 @@ namespace WPF_1.Semester_Eksamsprojekt
                 }
                 i++;
             }
-            
             return svar;
         }
+
+        public int FindRetternesID(int knapID)
+        {
+            int svar = 0;
+            int i = 0;
+
+            while(i < ListeRetter.Count)
+            {
+                Retter retter = ListeRetter[i];
+                if(retter.kategoriID == knapID)
+                {
+                    svar = knapID;
+                    return svar;
+                }
+                i++;
+            }
+            return svar;
+        }
+
+        public List<Retter> Filter(int knapID)
+        {
+            Retter retter = new Retter();
+            List<Retter> ListeFilterMenu = new List<Retter>();
+            int KnapID = FindRetternesID(knapID);
+            int i = 0;
+            while(i < ListeRetter.Count)
+            {
+                if(KnapID == ListeRetter[i].kategoriID)
+                {
+                    ListeFilterMenu.Add(ListeRetter[i]);
+                }
+                i++;
+            }
+            return ListeFilterMenu;
+        }
+
     }
 }

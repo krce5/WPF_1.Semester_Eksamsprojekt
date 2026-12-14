@@ -71,16 +71,16 @@ namespace WPF_1.Semester_Eksamsprojekt
         {
             string kundensBordNr = TXTBordNr.Text;
             
-
             string AntalBørn = TXTAntalBørn.Text;
             string AntalVoksne = TXTAntalVoksne.Text;
            
-            bool test = restaurant.StartBestilling(AntalVoksne, AntalBørn, kundensBordNr);
+            bool bestillingBegyndt = restaurant.StartBestilling(AntalVoksne, AntalBørn, kundensBordNr);
 
-            if(test)
+            if(bestillingBegyndt)
             {
-                LBLPriser.Content = "gå hjem nu";
-                
+                BestillingsSide bestillingsSide = new BestillingsSide(restaurant);
+                bestillingsSide.Show();
+                this.Close();    
             }
             else
             {
