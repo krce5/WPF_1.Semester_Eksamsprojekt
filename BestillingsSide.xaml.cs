@@ -54,7 +54,7 @@ namespace WPF_1.Semester_Eksamsprojekt
         private void KnapTilbage_Click(object sender, RoutedEventArgs e)
         {
             //husk at tilføje et eller andet advarsel til brugeren ELLER slet den senere
-            Forside forside = new Forside();
+            Forside forside = new Forside(restaurant);
             forside.Show();
             this.Close();
         }

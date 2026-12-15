@@ -29,50 +29,34 @@ namespace WPF_1.Semester_Eksamsprojekt
 
         private void KnapBord1_Click(object sender, RoutedEventArgs e) //Maren
         {
-            bool findledighed = false;
             string knapNr = "1";
-            string GemBordNr = restaurant.FindBordNR(knapNr);
-            bool bordLedighed = restaurant.TjekBordLedighed(knapNr);
-
-            LblBordStatus.Content = "Bord: " + knapNr + " Status: " + bordLedighed;   
+            VisBestilling(knapNr);
         }
    
 
         private void KnapBord2_Click(object sender, RoutedEventArgs e)
         {
-            bool findledighed = false;
             string knapNr = "2";
-            string GemBordNr = restaurant.FindBordNR(knapNr);
-            bool bordLedighed = restaurant.TjekBordLedighed(knapNr);
-            LblBordStatus.Content = "Bord: " + knapNr + " Status: " + bordLedighed;
+            VisBestilling(knapNr);
         }
 
         private void KnapBord3_Click(object sender, RoutedEventArgs e) //Maren
         {
-            bool findledighed = false;
             string knapNr = "3";
-            string GemBordNr = restaurant.FindBordNR(knapNr);
-            bool bordLedighed = restaurant.TjekBordLedighed(knapNr);
-            LblBordStatus.Content = "Bord: " + knapNr + " Status: " + bordLedighed;
+            VisBestilling(knapNr);
         }
 
         private void KnapBord4_Click(object sender, RoutedEventArgs e)
         {
-            bool findledighed = false;
             string knapNr = "4";
-            string GemBordNr = restaurant.FindBordNR(knapNr);
-            bool bordLedighed = restaurant.TjekBordLedighed(knapNr);
-            LblBordStatus.Content = "Bord: " + knapNr + " Status: " + bordLedighed;
+            VisBestilling(knapNr);
 
         }
 
         private void KnapBord5_Click(object sender, RoutedEventArgs e)
         {
-            bool findledighed = false;
             string knapNr = "5";
-            string GemBordNr = restaurant.FindBordNR(knapNr);
-            bool bordLedighed = restaurant.TjekBordLedighed(knapNr);
-            LblBordStatus.Content = "Bord: " + knapNr + " Status: " + bordLedighed;
+            VisBestilling(knapNr);
         }
 
         string valgtBordNr = "";
@@ -83,11 +67,11 @@ namespace WPF_1.Semester_Eksamsprojekt
             bool ledig = restaurant.TjekBordLedighed(knapNr);
             if(ledig)
             {
-                status = "Bord: " + knapNr + " Status: " + ledig ;
+                status = "Bord: " + knapNr + "; Status: ledig";
             }
             else
             {
-                status = "Bord: " + knapNr + " Status: " + ledig;
+                status = "Bord: " + knapNr + " Status: optaget ";
             }
 
             ListBoxKasse.ItemsSource = null;
@@ -97,7 +81,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             if(bestilling != null)
             {
                 LblBordStatus.Content = status + "\n" +
-                    "Voksne: " + bestilling.antalVoksne + "Børn: " + bestilling.antalBørn + "\n" +
+                    "Voksne: " + bestilling.antalVoksne + " Børn: " + bestilling.antalBørn + "\n" +
                     "Tid tilbage: " + bestilling.TidTilbage();
 
                 ListBoxKasse.ItemsSource = bestilling.ListeBestilteRetter;

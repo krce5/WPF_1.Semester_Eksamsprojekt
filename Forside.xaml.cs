@@ -19,12 +19,12 @@ namespace WPF_1.Semester_Eksamsprojekt
     /// </summary>
     public partial class Forside : Window
     {
-        Restaurant restaurant = new Restaurant();
-       // Bestilling bestilling = new Bestilling();
+        Restaurant restaurant;
 
         public Forside() //Bastian
         {
             InitializeComponent();
+            this.restaurant = new Restaurant(); //her laver vi restaurant objektet og gemmer alt
 
             Bord b1 = new Bord();
             b1.bordNr = 1;
@@ -65,6 +65,12 @@ namespace WPF_1.Semester_Eksamsprojekt
             restaurant.ListeMedarbejder.Add(m2);
             restaurant.ListeMedarbejder.Add(m3);
 
+        }
+
+        public Forside(Restaurant restaurant)
+        {
+            InitializeComponent();
+            this.restaurant = restaurant; //her indlæser vi alt data, der er gemt i restaurant objektet
         }
 
         private void KnapBegyndBestilling_Click(object sender, RoutedEventArgs e) //Bastian
