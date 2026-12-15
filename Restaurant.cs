@@ -5,6 +5,7 @@ using System.IO.Packaging;
 using System.Security.RightsManagement;
 using System.Text;
 using System.Web;
+using System.Windows;
 
 //Mobprogrammering: vi har kodet alt sammen.
 //Navnene i kommentarerne repræsentere personen, der har skrivet koden.
@@ -95,10 +96,17 @@ namespace WPF_1.Semester_Eksamsprojekt
             bestilling1.antalVoksne = antalVoksne;
             bestilling1.antalBørn = antalBørn;
             bord.bordNr = BordNr;
-            bestilling1.bord = bord; //vi havde glemt at lave denne reference, så der manglede et forbindelse mellem bord og bestillingen
-            bestilling1.bord.bordNr = BordNr;
+
             bestilling1.bestillingsNr = bestillingsNr;
+
+            //vi kobler bestillingen sammen med bordet og tilbage til bestillingen
+            bestilling1.bord = FindBord(bordNr); 
+            bestilling1.bord.bestilling = bestilling1; // 
+           
             ListeBestilling.Add(bestilling1);
+                 MessageBox.Show(
+                   "Antal bestillinger: " +
+                   ListeBestilling.Count);
             return bestilling1;
         }
 
@@ -158,7 +166,6 @@ namespace WPF_1.Semester_Eksamsprojekt
                     "-----------------------------" + Environment.NewLine;
                 i++;
             }
-
             File.WriteAllText(filsti, tekst, Encoding.UTF8);
 
         }

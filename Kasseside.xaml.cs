@@ -19,7 +19,7 @@ namespace WPF_1.Semester_Eksamsprojekt
     /// </summary>
     public partial class Kasseside : Window
     {
-        Restaurant restaurant;
+        private Restaurant restaurant;
         public Kasseside(Restaurant restaurant) //Tobias
         {
             InitializeComponent();
@@ -73,6 +73,40 @@ namespace WPF_1.Semester_Eksamsprojekt
             string GemBordNr = restaurant.FindBordNR(knapNr);
             bool bordLedighed = restaurant.TjekBordLedighed(knapNr);
             LblBordStatus.Content = "Bord: " + knapNr + " Status: " + bordLedighed;
+        }
+
+        string valgtBordNr = "";
+        private void VisBestilling(string knapNr)
+        {
+            valgtBordNr = knapNr;
+            string status = "";
+            bool ledig = restaurant.TjekBordLedighed(knapNr);
+            if(ledig)
+            {
+                status = "Bord: " + knapNr + " Status: " + ledig ;
+            }
+            else
+            {
+                status = "Bord: " + knapNr + " Status: " + ledig;
+            }
+
+            ListBoxKasse.ItemsSource = null;
+            Bord bord = restaurant.FindBord(knapNr);
+            Bestilling bestilling = bord.bestilling;
+
+            if(bestilling != null)
+            {
+                LblBordStatus.Content = status + "\n" +
+                    "Voksne: " + bestilling.antalVoksne + "Børn: " + bestilling.antalBørn + "\n" +
+                    "Tid tilbage: " + bestilling.TidTilbage();
+
+                ListBoxKasse.ItemsSource = bestilling.ListeBestilteRetter;
+            }
+            else
+            {
+                LblBordStatus.Content = status;
+            }
+        
         }
     }
 }

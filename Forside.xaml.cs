@@ -20,7 +20,7 @@ namespace WPF_1.Semester_Eksamsprojekt
     public partial class Forside : Window
     {
         Restaurant restaurant = new Restaurant();
-        Bestilling bestilling = new Bestilling();
+       // Bestilling bestilling = new Bestilling();
 
         public Forside() //Bastian
         {

@@ -20,8 +20,8 @@ namespace WPF_1.Semester_Eksamsprojekt
     /// </summary>
     public partial class BestillingsSide : Window
     {
-        Restaurant restaurant;
-        Bestilling bestilling;
+        private Restaurant restaurant;
+        private Bestilling bestilling;
 
         List<Retter> ListeAktuelleRetter = new List<Retter>();
         public BestillingsSide(Restaurant restaurant, Bestilling bestilling)
@@ -107,6 +107,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             ListeAktuelleRetter.Add(valgteRet);
             ListBoxBOversigt.ItemsSource = null;
             ListBoxBOversigt.ItemsSource = ListeAktuelleRetter;
+            LblBesked2.Content = null;
         }
 
         private void KnapFjern_Click(object sender, RoutedEventArgs e)
