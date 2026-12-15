@@ -60,7 +60,7 @@ namespace WPF_1.Semester_Eksamsprojekt
         }
 
         string valgtBordNr = "";
-        private void VisBestilling(string knapNr) //Maren
+        private void VisBestilling(string knapNr) //Maren / Bastian
         {
             double TotalBeløb;
             valgtBordNr = knapNr;
