@@ -110,33 +110,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             return bestilling1;
         }
 
-        ////Option 1
-        //public void GemBestillingerSomTxt (Bestilling bestilling)
-        //{
-        //    string filsti = Path.Combine(AppContext.BaseDirectory, "gemteBestilling.txt"); //Fortæller hvor filen skal gemmes
-
-        //    string tekst =  //fortælleer hvad der skal gemmes i filen
-        //        "Bord nummer: " + bestilling.bord.bordNr + Environment.NewLine +
-        //        "Bestillings nummer: " + bestilling.bestillingsNr + Environment.NewLine +
-        //        "Antal voksne: " + bestilling.antalVoksne + Environment.NewLine +
-        //        "Antal børn: " + bestilling.antalBørn + Environment.NewLine +
-        //        "---" + Environment.NewLine +
-        //        "Bestilte retter: " + Environment.NewLine;
-
-        //    int i = 0;
-        //    while(i < bestilling.ListeBestilteRetter.Count)
-        //    {
-        //        tekst = tekst +
-        //            bestilling.ListeBestilteRetter[i].navn + Environment.NewLine;
-        //        i++;
-        //    }
-             
-        //    File.AppendAllText(filsti, tekst, Encoding.UTF8); //Encoding - så særlige bogstaver på dansk kan fungere 
-
-        //}
-
-        //Option 2
-        public void GemBestillingerSomTxt2 ()
+        public void GemBestillingerSomTxt2 () //kristine
         {
             string filsti = Path.Combine(AppContext.BaseDirectory, "gemteBestilling2.txt"); //Fortæller hvor filen skal gemmes
 
@@ -317,7 +291,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             return ListeFilterMenu;
         }
 
-        public Bestilling HentBestilling(int bestillingsNr)
+        public Bestilling HentBestilling(int bestillingsNr) //Kristine
         {
             Bestilling bestilling;
             int i = 0;
@@ -336,7 +310,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             return null;
         }
 
-        public bool OpdaterBestilling(int bestillingsNr, List<Retter> aktuelleRetter)
+        public bool OpdaterBestilling(int bestillingsNr, List<Retter> aktuelleRetter) //Kristine
         {
             bool svar = false;
             Bestilling bestilling = HentBestilling(bestillingsNr);
@@ -358,9 +332,12 @@ namespace WPF_1.Semester_Eksamsprojekt
             }
         }
 
-        public string UdskrivOrdre(int bestillingsNr)
+        public string UdskrivOrdre(int bestillingsNr) //Kristine
         {
             Bestilling bestilling = HentBestilling(bestillingsNr);
+
+            double TotalBeløb = UdregnPris(bestilling.bestillingsNr);
+
             string svar = "";
            
             if (bestilling != null)
@@ -385,11 +362,57 @@ namespace WPF_1.Semester_Eksamsprojekt
                                 bestilling.ListeBestilteRetter[j].navn + Environment.NewLine;
                             j++;
                         }
+
+                        svar = svar +
+                            "Total beløb: " + TotalBeløb;
                     }
                     i++;
                 }
             }
             return svar;
+
+        }
+
+        public double UdregnPris(int bestillingsNr)
+        {
+            Bestilling bestilling = HentBestilling(bestillingsNr);
+            double AYCEPris = UdregnAYCEPris(bestilling.antalVoksne, bestilling.antalBørn);
+
+            double EkstraPris = UdregnEkstraPris(bestilling.ListeBestilteRetter);
+
+            double TotalPris = AYCEPris + EkstraPris;
+
+            return TotalPris;
+        }
+
+        public double UdregnAYCEPris(int antalVoksne, int antalBørn)
+        {
+            double prisPrVoksen = 249;
+
+            double prisPrBørn = 125;
+
+            double totalPris = (prisPrVoksen * antalVoksne) + (prisPrBørn * antalBørn);
+
+            return totalPris;
+        }
+
+        public double UdregnEkstraPris(List<Retter>listeBestilteRetter)
+        {
+            double totalPris = 0;
+
+            Retter ret;
+
+            int i = 0;
+            while(i<listeBestilteRetter.Count)
+            {
+                ret = listeBestilteRetter[i];
+
+                totalPris = totalPris + listeBestilteRetter[i].pris;
+
+                i++;
+            }
+
+            return totalPris;
 
         }
 
