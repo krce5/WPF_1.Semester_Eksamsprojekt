@@ -373,7 +373,7 @@ namespace WPF_1.Semester_Eksamsprojekt
 
         }
 
-        public double UdregnPris(int bestillingsNr)
+        public double UdregnPris(int bestillingsNr) //Bastian
         {
             Bestilling bestilling = HentBestilling(bestillingsNr);
             double AYCEPris = UdregnAYCEPris(bestilling.antalVoksne, bestilling.antalBørn);
@@ -385,7 +385,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             return TotalPris;
         }
 
-        public double UdregnAYCEPris(int antalVoksne, int antalBørn)
+        public double UdregnAYCEPris(int antalVoksne, int antalBørn) //Bastian
         {
             double prisPrVoksen = 249;
 
@@ -396,7 +396,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             return totalPris;
         }
 
-        public double UdregnEkstraPris(List<Retter>listeBestilteRetter)
+        public double UdregnEkstraPris(List<Retter>listeBestilteRetter) //Bastian
         {
             double totalPris = 0;
 
