@@ -134,5 +134,11 @@ namespace WPF_1.Semester_Eksamsprojekt
                 LblBesked2.Content = "Bestilling ikke fundet.";
             }
         }
+
+        private void KnapVisOrdre_Click(object sender, RoutedEventArgs e)
+        {
+            string ordreOversigt = restaurant.UdskrivOrdre(bestilling.bestillingsNr);
+            MessageBox.Show(ordreOversigt);
+        }
     }
 }

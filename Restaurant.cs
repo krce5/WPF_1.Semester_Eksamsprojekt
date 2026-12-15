@@ -110,30 +110,30 @@ namespace WPF_1.Semester_Eksamsprojekt
             return bestilling1;
         }
 
-        //Option 1
-        public void GemBestillingerSomTxt (Bestilling bestilling)
-        {
-            string filsti = Path.Combine(AppContext.BaseDirectory, "gemteBestilling.txt"); //Fortæller hvor filen skal gemmes
+        ////Option 1
+        //public void GemBestillingerSomTxt (Bestilling bestilling)
+        //{
+        //    string filsti = Path.Combine(AppContext.BaseDirectory, "gemteBestilling.txt"); //Fortæller hvor filen skal gemmes
 
-            string tekst =  //fortælleer hvad der skal gemmes i filen
-                "Bord nummer: " + bestilling.bord.bordNr + Environment.NewLine +
-                "Bestillings nummer: " + bestilling.bestillingsNr + Environment.NewLine +
-                "Antal voksne: " + bestilling.antalVoksne + Environment.NewLine +
-                "Antal børn: " + bestilling.antalBørn + Environment.NewLine +
-                "---" + Environment.NewLine +
-                "Bestilte retter: " + Environment.NewLine;
+        //    string tekst =  //fortælleer hvad der skal gemmes i filen
+        //        "Bord nummer: " + bestilling.bord.bordNr + Environment.NewLine +
+        //        "Bestillings nummer: " + bestilling.bestillingsNr + Environment.NewLine +
+        //        "Antal voksne: " + bestilling.antalVoksne + Environment.NewLine +
+        //        "Antal børn: " + bestilling.antalBørn + Environment.NewLine +
+        //        "---" + Environment.NewLine +
+        //        "Bestilte retter: " + Environment.NewLine;
 
-            int i = 0;
-            while(i < bestilling.ListeBestilteRetter.Count)
-            {
-                tekst = tekst +
-                    bestilling.ListeBestilteRetter[i].navn + Environment.NewLine;
-                i++;
-            }
+        //    int i = 0;
+        //    while(i < bestilling.ListeBestilteRetter.Count)
+        //    {
+        //        tekst = tekst +
+        //            bestilling.ListeBestilteRetter[i].navn + Environment.NewLine;
+        //        i++;
+        //    }
              
-            File.AppendAllText(filsti, tekst, Encoding.UTF8); //Encoding - så særlige bogstaver på dansk kan fungere 
+        //    File.AppendAllText(filsti, tekst, Encoding.UTF8); //Encoding - så særlige bogstaver på dansk kan fungere 
 
-        }
+        //}
 
         //Option 2
         public void GemBestillingerSomTxt2 ()
@@ -356,6 +356,41 @@ namespace WPF_1.Semester_Eksamsprojekt
                 svar = false;
                 return svar;
             }
+        }
+
+        public string UdskrivOrdre(int bestillingsNr)
+        {
+            Bestilling bestilling = HentBestilling(bestillingsNr);
+            string svar = "";
+           
+            if (bestilling != null)
+            {
+                Bestilling lokal;
+                int i = 0;
+                while (i < ListeBestilling.Count)
+                {
+                    lokal = ListeBestilling[i];
+                    if(bestillingsNr == ListeBestilling[i].bestillingsNr)
+                    {
+                        svar =
+                           "Bestillings nummer: " + bestilling.bestillingsNr + Environment.NewLine +
+                           "Voksne: " + bestilling.antalVoksne + "; Børn: " + bestilling.antalBørn + "\n" +
+                           "Tid tilbage: " + bestilling.TidTilbage() + Environment.NewLine +
+                           "Bestilte retter:" + Environment.NewLine;
+
+                        int j = 0;
+                        while (j < bestilling.ListeBestilteRetter.Count)
+                        {
+                            svar = svar +
+                                bestilling.ListeBestilteRetter[j].navn + Environment.NewLine;
+                            j++;
+                        }
+                    }
+                    i++;
+                }
+            }
+            return svar;
+
         }
 
     }
