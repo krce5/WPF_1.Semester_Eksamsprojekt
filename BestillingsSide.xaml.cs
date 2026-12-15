@@ -20,11 +20,16 @@ namespace WPF_1.Semester_Eksamsprojekt
     /// </summary>
     public partial class BestillingsSide : Window
     {
-        Restaurant restaurant;
-        public BestillingsSide(Restaurant restaurant)
+        private Restaurant restaurant;
+        private Bestilling bestilling;
+
+        List<Retter> ListeAktuelleRetter = new List<Retter>();
+        public BestillingsSide(Restaurant restaurant, Bestilling bestilling)
         {
             InitializeComponent();
             this.restaurant = restaurant;
+            this.bestilling = bestilling;
+
             //kategorier
             //Drikkervarer = 1, Sæson = 2, Kød uden fisk = 3, Fisk = 4, Vegetar = 5, Børnevenlige = 6,
 
@@ -94,6 +99,40 @@ namespace WPF_1.Semester_Eksamsprojekt
             int knapID = 6;
             ListBoxMenu.ItemsSource = null;
             ListBoxMenu.ItemsSource = restaurant.Filter(knapID);
+        }
+
+        private void KnapTilføj_Click(object sender, RoutedEventArgs e)
+        {
+            Retter valgteRet = (Retter) ListBoxMenu.SelectedItem;
+            ListeAktuelleRetter.Add(valgteRet);
+            ListBoxBOversigt.ItemsSource = null;
+            ListBoxBOversigt.ItemsSource = ListeAktuelleRetter;
+            LblBesked2.Content = null;
+        }
+
+        private void KnapFjern_Click(object sender, RoutedEventArgs e)
+        {
+            Retter valgteRet = (Retter)ListBoxBOversigt.SelectedItem;
+            ListeAktuelleRetter.Remove(valgteRet);
+            ListBoxBOversigt.ItemsSource = null;
+            ListBoxBOversigt.ItemsSource = ListeAktuelleRetter;
+        }
+
+        private void KnapBestil_Click(object sender, RoutedEventArgs e)
+        {
+            bool svar = restaurant.OpdaterBestilling(bestilling.bestillingsNr, ListeAktuelleRetter);
+            if (svar)
+            {
+                ListeAktuelleRetter.Clear();
+                ListBoxBOversigt.ItemsSource = null;
+                ListBoxBOversigt.ItemsSource = ListeAktuelleRetter;
+                restaurant.GemBestillingerSomTxt2();
+                LblBesked2.Content = "Din bestilling er på vej.";
+            }
+            else
+            {
+                LblBesked2.Content = "Bestilling ikke fundet.";
+            }
         }
     }
 }

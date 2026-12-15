@@ -20,7 +20,7 @@ namespace WPF_1.Semester_Eksamsprojekt
     public partial class Forside : Window
     {
         Restaurant restaurant = new Restaurant();
-        
+       // Bestilling bestilling = new Bestilling();
 
         public Forside() //Bastian
         {
@@ -73,12 +73,14 @@ namespace WPF_1.Semester_Eksamsprojekt
             
             string AntalBørn = TXTAntalBørn.Text;
             string AntalVoksne = TXTAntalVoksne.Text;
-           
-            bool bestillingBegyndt = restaurant.StartBestilling(AntalVoksne, AntalBørn, kundensBordNr);
 
-            if(bestillingBegyndt)
+            //bool bestillingBegyndt = restaurant.StartBestilling(AntalVoksne, AntalBørn, kundensBordNr);
+            Bestilling bestilling = restaurant.StartBestilling(AntalVoksne, AntalBørn, kundensBordNr);
+
+            if(bestilling != null)
             {
-                BestillingsSide bestillingsSide = new BestillingsSide(restaurant);
+                restaurant.GemBestillingerSomTxt2();
+                BestillingsSide bestillingsSide = new BestillingsSide(restaurant, bestilling);
                 bestillingsSide.Show();
                 this.Close();    
             }

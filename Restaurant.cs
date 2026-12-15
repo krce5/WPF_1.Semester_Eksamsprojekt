@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.IO.Packaging;
 using System.Security.RightsManagement;
 using System.Text;
 using System.Web;
+using System.Windows;
 
 //Mobprogrammering: vi har kodet alt sammen.
 //Navnene i kommentarerne repræsentere personen, der har skrivet koden.
@@ -94,11 +96,78 @@ namespace WPF_1.Semester_Eksamsprojekt
             bestilling1.antalVoksne = antalVoksne;
             bestilling1.antalBørn = antalBørn;
             bord.bordNr = BordNr;
-            //bestilling1.bord.bordNr = BordNr;
+
             bestilling1.bestillingsNr = bestillingsNr;
-            //tilføj til liste
+
+            //vi kobler bestillingen sammen med bordet og tilbage til bestillingen
+            bestilling1.bord = FindBord(bordNr); 
+            bestilling1.bord.bestilling = bestilling1; // 
+           
             ListeBestilling.Add(bestilling1);
+                 MessageBox.Show(
+                   "Antal bestillinger: " +
+                   ListeBestilling.Count);
             return bestilling1;
+        }
+
+        //Option 1
+        public void GemBestillingerSomTxt (Bestilling bestilling)
+        {
+            string filsti = Path.Combine(AppContext.BaseDirectory, "gemteBestilling.txt"); //Fortæller hvor filen skal gemmes
+
+            string tekst =  //fortælleer hvad der skal gemmes i filen
+                "Bord nummer: " + bestilling.bord.bordNr + Environment.NewLine +
+                "Bestillings nummer: " + bestilling.bestillingsNr + Environment.NewLine +
+                "Antal voksne: " + bestilling.antalVoksne + Environment.NewLine +
+                "Antal børn: " + bestilling.antalBørn + Environment.NewLine +
+                "---" + Environment.NewLine +
+                "Bestilte retter: " + Environment.NewLine;
+
+            int i = 0;
+            while(i < bestilling.ListeBestilteRetter.Count)
+            {
+                tekst = tekst +
+                    bestilling.ListeBestilteRetter[i].navn + Environment.NewLine;
+                i++;
+            }
+             
+            File.AppendAllText(filsti, tekst, Encoding.UTF8); //Encoding - så særlige bogstaver på dansk kan fungere 
+
+        }
+
+        //Option 2
+        public void GemBestillingerSomTxt2 ()
+        {
+            string filsti = Path.Combine(AppContext.BaseDirectory, "gemteBestilling2.txt"); //Fortæller hvor filen skal gemmes
+
+            string tekst = "";
+            int i = 0;
+            while(i< ListeBestilling.Count)
+            {
+                Bestilling bestilling = ListeBestilling[i];
+
+                tekst = tekst +
+                    "Bord nummer: " + bestilling.bord.bordNr + Environment.NewLine +
+                    "Bestillings nummer: " + bestilling.bestillingsNr + Environment.NewLine +
+                    "Antal voksne: " + bestilling.antalVoksne + Environment.NewLine +
+                    "Antal børn: " + bestilling.antalBørn + Environment.NewLine +
+                    "Bestilte retter:" + Environment.NewLine;
+
+                int j = 0;
+                while(j < bestilling.ListeBestilteRetter.Count)
+                {
+                    tekst = tekst +
+                        bestilling.ListeBestilteRetter[j].navn + Environment.NewLine;
+
+                    j++;
+                }
+
+                tekst = tekst +
+                    "-----------------------------" + Environment.NewLine;
+                i++;
+            }
+            File.WriteAllText(filsti, tekst, Encoding.UTF8);
+
         }
 
         private int BestillingsNr() //Bastian
@@ -108,20 +177,21 @@ namespace WPF_1.Semester_Eksamsprojekt
             return svar;
         }
 
-        public bool StartBestilling(string AntalVoksne, string AntalBørn, string bordNr) //Bastian
+        public Bestilling StartBestilling(string AntalVoksne, string AntalBørn, string bordNr) //Bastian
         {
+            Bestilling bestilling;
             bool svarsvar = true;
             bool svar = TjekBordLedighed(bordNr);
             if(svar == true)
             {
                 Bord bord = FindBord(bordNr);
                 bool svarRes = ReserverBord(bordNr);
-                Bestilling bestilling = OpretBestilling(AntalVoksne, AntalBørn, bordNr);
-                return svarsvar;
+                bestilling = OpretBestilling(AntalVoksne, AntalBørn, bordNr);
+                return bestilling;
             }
             else
             {
-                return false;
+                return null;
             }
             
         }
@@ -245,6 +315,47 @@ namespace WPF_1.Semester_Eksamsprojekt
                 i++;
             }
             return ListeFilterMenu;
+        }
+
+        public Bestilling HentBestilling(int bestillingsNr)
+        {
+            Bestilling bestilling;
+            int i = 0;
+            while(i < ListeBestilling.Count)
+            {
+                bestilling = ListeBestilling[i];
+
+                if(bestilling.bestillingsNr == bestillingsNr)
+                {
+                    bestilling = ListeBestilling[i];
+                    return bestilling;
+                }
+                i++;
+            }
+
+            return null;
+        }
+
+        public bool OpdaterBestilling(int bestillingsNr, List<Retter> aktuelleRetter)
+        {
+            bool svar = false;
+            Bestilling bestilling = HentBestilling(bestillingsNr);
+            if (bestilling != null)
+            {
+                int i = 0;
+                while (i < aktuelleRetter.Count)
+                {
+                    bestilling.ListeBestilteRetter.Add(aktuelleRetter[i]);
+                    i++;
+                }
+                svar = true;
+                return svar;
+            }
+            else
+            {
+                svar = false;
+                return svar;
+            }
         }
 
     }

@@ -14,5 +14,20 @@ namespace WPF_1.Semester_Eksamsprojekt //Maren
         public int antalVoksne;
         public int antalBørn;
 
+        public List<Retter> ListeBestilteRetter = new List<Retter>();
+
+        public DateTime startTid = DateTime.Now; 
+
+        public string TidTilbage()
+        {
+            TimeSpan resterende = startTid.AddHours(2) - DateTime.Now;
+            if(resterende.TotalMinutes <= 0)
+            {
+                return "Tiden er gået";
+            }
+
+            return resterende.Hours + " t " + resterende.Minutes + " min"; 
+        }
+
     }
 }
