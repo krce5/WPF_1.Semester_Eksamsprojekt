@@ -60,8 +60,9 @@ namespace WPF_1.Semester_Eksamsprojekt
         }
 
         string valgtBordNr = "";
-        private void VisBestilling(string knapNr)
+        private void VisBestilling(string knapNr) //Maren
         {
+            double TotalBeløb;
             valgtBordNr = knapNr;
             string status = "";
             bool ledig = restaurant.TjekBordLedighed(knapNr);
@@ -77,14 +78,15 @@ namespace WPF_1.Semester_Eksamsprojekt
             ListBoxKasse.ItemsSource = null;
             Bord bord = restaurant.FindBord(knapNr);
             Bestilling bestilling = bord.bestilling;
-
-            if(bestilling != null)
+            TotalBeløb = restaurant.UdregnPris(bestilling.bestillingsNr);
+            if (bestilling != null)
             {
                 LblBordStatus.Content = status + "\n" +
                     "Voksne: " + bestilling.antalVoksne + " Børn: " + bestilling.antalBørn + "\n" +
                     "Tid tilbage: " + bestilling.TidTilbage();
 
                 ListBoxKasse.ItemsSource = bestilling.ListeBestilteRetter;
+                LblSamletPris.Content = "Samlet pris: " + TotalBeløb + " kr.";
             }
             else
             {
