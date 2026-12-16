@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Net.NetworkInformation;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -31,10 +32,8 @@ namespace WPF_1.Semester_Eksamsprojekt
         {
             string knapNr = "1";
             VisBestilling(knapNr);
-            Bord bord = restaurant.FindBord(knapNr);
-            Bestilling bestilling = bord.bestilling;
-            ListTest.Add(bestilling);
-            ListBoxTest.ItemsSource = ListTest;
+            HentBestillingTilBetal(knapNr);
+            
         }
    
 
@@ -42,18 +41,21 @@ namespace WPF_1.Semester_Eksamsprojekt
         {
             string knapNr = "2";
             VisBestilling(knapNr);
+            HentBestillingTilBetal(knapNr);
         }
 
         private void KnapBord3_Click(object sender, RoutedEventArgs e) //Maren
         {
             string knapNr = "3";
             VisBestilling(knapNr);
+            HentBestillingTilBetal(knapNr);
         }
 
         private void KnapBord4_Click(object sender, RoutedEventArgs e)
         {
             string knapNr = "4";
             VisBestilling(knapNr);
+            HentBestillingTilBetal(knapNr);
 
         }
 
@@ -61,6 +63,7 @@ namespace WPF_1.Semester_Eksamsprojekt
         {
             string knapNr = "5";
             VisBestilling(knapNr);
+            HentBestillingTilBetal(knapNr);
         }
 
         string valgtBordNr = "";
@@ -73,39 +76,72 @@ namespace WPF_1.Semester_Eksamsprojekt
             if(ledig)
             {
                 status = "Bord: " + knapNr + "; Status: ledig";
-            }
-            else
-            {
-                status = "Bord: " + knapNr + " Status: optaget ";
-            }
-
-            ListBoxKasse.ItemsSource = null;
-            Bord bord = restaurant.FindBord(knapNr);
-            Bestilling bestilling = bord.bestilling;
-            TotalBeløb = restaurant.UdregnPris(bestilling.bestillingsNr);
-            if (bestilling != null)
-            {
-                LblBordStatus.Content = status + "\n" +
-                    "Voksne: " + bestilling.antalVoksne + " Børn: " + bestilling.antalBørn + "\n" +
-                    "Tid tilbage: " + bestilling.TidTilbage();
-
-                ListBoxKasse.ItemsSource = bestilling.ListeBestilteRetter;
-                LblSamletPris.Content = "Samlet pris: " + TotalBeløb + " kr.";
-                
-            }
-            else
-            {
                 LblBordStatus.Content = status;
-                
             }
-        
+           
+            else
+            {
+                ListBoxKasse.ItemsSource = null;
+                Bord bord = restaurant.FindBord(knapNr);
+                if (bord.bestilling != null)
+                {
+                    Bestilling bestilling = bord.bestilling;
+                    TotalBeløb = restaurant.UdregnPris(bestilling.bestillingsNr);
+                    if (bestilling != null)
+                    {
+                        LblBordStatus.Content = status + "\n" +
+                            "Voksne: " + bestilling.antalVoksne + " Børn: " + bestilling.antalBørn + "\n" +
+                            "Tid tilbage: " + bestilling.TidTilbage();
+
+                        ListBoxKasse.ItemsSource = bestilling.ListeBestilteRetter;
+                        LblSamletPris.Content = "Samlet pris: " + TotalBeløb + " kr.";
+
+                    }
+                    else
+                    {
+                        LblBordStatus.Content = status;
+
+                    }
+                }
+                status = "Bord: " + knapNr + " Status: optaget ";
+                LblBordStatus.Content = status;
+            }
         }
 
         private void KnapBetal_Click(object sender, RoutedEventArgs e)
         {
-            
-            //Bestilling bestilling = VisBestilling(knapNr);
-           // bool accepterbestilling = restaurant.AcceptereBetaling(bestilling.bestillingsNr);
+            Bestilling ValgtBesstilling = (Bestilling)ListBoxTest.SelectedItem;
+            bool accepterbestilling = restaurant.AcceptereBetaling(ValgtBesstilling.bestillingsNr);
+            if(accepterbestilling == true)
+            {
+                ListTest.Remove(ValgtBesstilling);
+                restaurant.ListeBestilling.Remove(ValgtBesstilling);
+                
+                MessageBox.Show(
+                "Antal bestillinger: " +
+                restaurant.ListeBestilling.Count);
+                LblBordStatus.Content = null;
+                LblSamletPris.Content = null;
+                ListBoxTest.ItemsSource = null;
+                ListBoxKasse.ItemsSource = null;
+            }
+        }
+        public void HentBestillingTilBetal(string knapNr)
+        {
+            Bord bord = restaurant.FindBord(knapNr);
+            Bestilling bestilling = bord.bestilling;
+            ListTest.Add(bestilling);
+            ListBoxTest.ItemsSource = ListTest;
+        }
+
+        private void KnapLogUd_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void KnapRengøring_Click(object sender, RoutedEventArgs e)
+        {
+            //Bord bord = restaurant.FindBord(bordNr);
         }
     }
 }

@@ -176,7 +176,7 @@
                 </ControlTemplate>
             </Button.Template>
         </Button>
-        <Button x:Name="KnapLogUd" Content="Log Ud" HorizontalAlignment="Left" Margin="312,11,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5" Width="95" Height="23" Grid.Column="1">
+        <Button x:Name="KnapLogUd" Content="Log Ud" HorizontalAlignment="Left" Margin="312,11,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5" Width="95" Height="23" Grid.Column="1" Click="KnapLogUd_Click">
             <Button.RenderTransform>
                 <TransformGroup>
                     <ScaleTransform/>
@@ -195,7 +195,7 @@
         <Label x:Name="LBLbord3" Content="Label" HorizontalAlignment="Left" Margin="190,198,0,0" VerticalAlignment="Top" Width="156"/>
         <Button x:Name="KnapGenindlæs" Content="Genindlæs" HorizontalAlignment="Left" Margin="23,21,0,0" VerticalAlignment="Top" Width="131"/>
         <Label x:Name="LblRengøring" Content="Bordets status:" HorizontalAlignment="Left" Margin="101,454,0,0" VerticalAlignment="Top" Width="133" Height="33" Grid.Column="1"/>
-        <Button x:Name="KnapRengøring" Content="Rengjort" HorizontalAlignment="Left" Margin="101,487,0,0" VerticalAlignment="Top" Height="37" Width="133"  Grid.Column="1" />
+        <Button x:Name="KnapRengøring" Content="Rengjort" HorizontalAlignment="Left" Margin="101,487,0,0" VerticalAlignment="Top" Height="37" Width="133"  Grid.Column="1" Click="KnapRengøring_Click" />
         <ListBox x:Name="ListBoxTest" Grid.Column="1" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="101,119,22,346"/>
 
 

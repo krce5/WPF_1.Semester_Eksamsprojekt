@@ -375,13 +375,18 @@ namespace WPF_1.Semester_Eksamsprojekt
 
         public double UdregnPris(int bestillingsNr) //Bastian
         {
+            double TotalPris = 0;
             Bestilling bestilling = HentBestilling(bestillingsNr);
-            double AYCEPris = UdregnAYCEPris(bestilling.antalVoksne, bestilling.antalBørn);
+            if (bestilling != null)
+            {
+                double AYCEPris = UdregnAYCEPris(bestilling.antalVoksne, bestilling.antalBørn);
 
-            double EkstraPris = UdregnEkstraPris(bestilling.ListeBestilteRetter);
+                double EkstraPris = UdregnEkstraPris(bestilling.ListeBestilteRetter);
 
-            double TotalPris = AYCEPris + EkstraPris;
+                TotalPris = AYCEPris + EkstraPris;
 
+                return TotalPris;
+            }
             return TotalPris;
         }
 
