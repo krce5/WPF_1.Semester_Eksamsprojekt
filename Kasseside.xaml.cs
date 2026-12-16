@@ -20,17 +20,21 @@ namespace WPF_1.Semester_Eksamsprojekt
     public partial class Kasseside : Window
     {
         private Restaurant restaurant;
+       public List<Bestilling> ListTest = new List<Bestilling>();
         public Kasseside(Restaurant restaurant) //Tobias
         {
             InitializeComponent();
             this.restaurant = restaurant;
-            
         }
 
         private void KnapBord1_Click(object sender, RoutedEventArgs e) //Maren
         {
             string knapNr = "1";
-            VisBestilling(knapNr);
+            Bord bord = restaurant.FindBord(knapNr);
+            Bestilling bestilling = bord.bestilling;
+            ListTest.Add(bestilling);
+            //ListBoxTest.ItemsSource = ListTest;
+            //ListBoxKasse.ItemsSource = ListTest;
         }
    
 
@@ -60,7 +64,7 @@ namespace WPF_1.Semester_Eksamsprojekt
         }
 
         string valgtBordNr = "";
-        private void VisBestilling(string knapNr) //Maren / Bastian
+        public Bestilling VisBestilling(string knapNr) //Maren / Bastian
         {
             double TotalBeløb;
             valgtBordNr = knapNr;
@@ -87,12 +91,21 @@ namespace WPF_1.Semester_Eksamsprojekt
 
                 ListBoxKasse.ItemsSource = bestilling.ListeBestilteRetter;
                 LblSamletPris.Content = "Samlet pris: " + TotalBeløb + " kr.";
+                return bestilling;
             }
             else
             {
                 LblBordStatus.Content = status;
+                return null;
             }
         
+        }
+
+        private void KnapBetal_Click(object sender, RoutedEventArgs e)
+        {
+            
+            Bestilling bestilling = VisBestilling(knapNr);
+            bool accepterbestilling = restaurant.AcceptereBetaling(bestilling.bestillingsNr);
         }
     }
 }
