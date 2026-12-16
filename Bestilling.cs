@@ -14,6 +14,8 @@ namespace WPF_1.Semester_Eksamsprojekt //Maren
         public int antalVoksne;
         public int antalBørn;
         public double totalBeløb;
+        public bool erBetalt = false;
+
 
         public List<Retter> ListeBestilteRetter = new List<Retter>();
 

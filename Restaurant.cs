@@ -415,6 +415,23 @@ namespace WPF_1.Semester_Eksamsprojekt
             return totalPris;
 
         }
-
+        public bool AcceptereBetaling(int bestillingsNr)
+        {
+            bool bestilingbetalt = BestillingBetal(bestillingsNr);
+            return bestilingbetalt;
+        }
+       
+        public bool BestillingBetal(int bestillingsNr)
+        {
+            Bestilling bestilling = HentBestilling(bestillingsNr);
+            bool svar = false;
+            if(bestilling !=null)
+            {
+                bestilling.erBetalt = true;
+                svar = bestilling.erBetalt;
+                return svar;
+            }
+            return svar;
+        }
     }
 }
