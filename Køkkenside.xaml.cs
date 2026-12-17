@@ -19,6 +19,7 @@ namespace WPF_1.Semester_Eksamsprojekt
     public partial class Køkkenside : Window
     {
         private Restaurant restaurant;
+        public List<Retter> ListeRetterKlar = new List<Retter>();
         public Køkkenside()
         {
             InitializeComponent();
@@ -30,6 +31,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             InitializeComponent();
             this.restaurant = restaurant;
             ListBoxSeBord.ItemsSource = restaurant.ListeBord;
+            
         }
 
         private void KnapLogUd_Click(object sender, RoutedEventArgs e) 
@@ -42,8 +44,21 @@ namespace WPF_1.Semester_Eksamsprojekt
         private void KnapVisRetter_Click(object sender, RoutedEventArgs e) 
         {
             Bord valgteBord = (Bord)ListBoxSeBord.SelectedItem;
-            List<Retter> ListeRetterKlar = restaurant.VisIkkeFærdigeRetter(valgteBord.bordNr);
+            ListeRetterKlar = restaurant.VisIkkeFærdigeRetter(valgteBord.bordNr);
             ListBoxRetter.ItemsSource = ListeRetterKlar;
+        }
+
+        private void KnapMærkerSomFærdig_Click(object sender, RoutedEventArgs e)
+        {
+            Retter ValgteRet = (Retter)ListBoxRetter.SelectedItem;
+            if(ValgteRet != null)
+            {
+                ValgteRet.erFærdig = true;
+                ListeRetterKlar.Remove(ValgteRet);
+                ListBoxRetter.ItemsSource = null;
+                ListBoxRetter.ItemsSource = ListeRetterKlar;
+
+            }
         }
     }
 }
