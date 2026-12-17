@@ -464,6 +464,7 @@ namespace WPF_1.Semester_Eksamsprojekt
         {
             List<Retter> ListBestillingRetter = new List<Retter>();
             int i = 0;
+            int j = 0;
             Bestilling bestilling = HentBestilling(bestillingsNr);
             if (bestilling != null)
             {
@@ -471,7 +472,15 @@ namespace WPF_1.Semester_Eksamsprojekt
                 {
                     if (bestilling.bestillingsNr == bestillingsNr)
                     {
-                        ListBestillingRetter.Add(bestilling.ListeBestilteRetter[i]);
+                        while(j<bestilling.ListeBestilteRetter.Count)
+                        {
+                            if (bestilling.ListeBestilteRetter[j].erFærdig == false)
+                            {
+                                ListBestillingRetter.Add(bestilling.ListeBestilteRetter[j]);
+
+                            }
+                            j++;
+                        }
                     }
 
                     i++;
