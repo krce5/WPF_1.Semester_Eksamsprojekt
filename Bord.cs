@@ -11,6 +11,9 @@ namespace WPF_1.Semester_Eksamsprojekt
         public Bestilling bestilling;
         public int bordNr;
         public bool ledig;
-
+        public override string ToString()
+        {
+            return "Bord " + bordNr;
+        }
     }
 }

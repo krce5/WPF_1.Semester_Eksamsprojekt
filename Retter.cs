@@ -12,6 +12,7 @@ namespace WPF_1.Semester_Eksamsprojekt
         public string navn;
         public string indhold;
         public double pris;
+        public bool erFærdig = false;
 
         public override string ToString()
         {
