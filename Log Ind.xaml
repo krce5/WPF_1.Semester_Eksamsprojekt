@@ -7,14 +7,14 @@
         mc:Ignorable="d"
         Title="Log_Ind" Height="450" Width="800">
     <Grid>
-        <Button x:Name="KnapTilbage" Content="Tilbage" HorizontalAlignment="Left" Margin="42,55,0,0" VerticalAlignment="Top" Width="79"/>
-        <Button x:Name="KnapLogInd" Content="Log Ind" HorizontalAlignment="Center" Margin="0,292,0,0" VerticalAlignment="Top" Width="108" Click="KnapLogInd_Click"/>
-        <Label x:Name="LblBrugernavn" Content="Brugernavn" HorizontalAlignment="Center" Margin="0,100,0,0" VerticalAlignment="Top" Width="108"/>
-        <Label x:Name="LblAdgangskode" Content="Adgangskode" HorizontalAlignment="Center" Margin="0,186,0,0" VerticalAlignment="Top" Width="108"/>
-        <Image x:Name="ImageLogo" HorizontalAlignment="Left" Height="59" Margin="228,29,0,0" VerticalAlignment="Top" Width="341"/>
-        <TextBox x:Name="TxtAdgangskode" HorizontalAlignment="Center" Margin="0,217,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="108" Height="29"/>
-        <TextBox x:Name="TxtBrugernavn" HorizontalAlignment="Center" Margin="0,131,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="108" Height="29"/>
-        <Label x:Name="LblFejlBesked" Content="" HorizontalAlignment="Center" Margin="0,366,0,0" VerticalAlignment="Top" Width="204"/>
+        <TextBox x:Name="TxtAdgangskode" HorizontalAlignment="Center" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="164" Height="29" Margin="0,237,0,0"/>
+        <TextBox x:Name="TxtBrugernavn" HorizontalAlignment="Center" Margin="0,165,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="164" Height="29"/>
+        <Button x:Name="KnapLogInd" Content="Log Ind" HorizontalAlignment="Center" Margin="0,297,0,0" VerticalAlignment="Top" Width="164" Click="KnapLogInd_Click"/>
+        <Button x:Name="KnapTilbage" Content="Tilbage" HorizontalAlignment="Left" Margin="57,40,0,0" VerticalAlignment="Top" Width="79"/>
+        <Label x:Name="LblBrugernavn" Content="Brugernavn" HorizontalAlignment="Center" Margin="0,139,0,0" VerticalAlignment="Top" Width="164"/>
+        <Label x:Name="LblAdgangskode" Content="Adgangskode" HorizontalAlignment="Center" Margin="0,206,0,0" VerticalAlignment="Top" Width="164"/>
+        <Image Source="/Images/logo.png" x:Name="ImageLogo" HorizontalAlignment="Center" Height="86" Margin="0,40,0,0" VerticalAlignment="Top" Width="246"/>
+        <Label x:Name="LblFejlBesked" Content="" HorizontalAlignment="Left" Margin="318,267,0,0" VerticalAlignment="Top" Width="270"/>
 
 
 

@@ -7,21 +7,66 @@
         mc:Ignorable="d"
         Title="Forside" Height="550" Width="1000">
     <Grid>
-        <Rectangle HorizontalAlignment="Left" Height="164" Margin="540,0,0,0" Stroke="Black" VerticalAlignment="Center" Width="400" Fill="Beige"/>
-        <Rectangle HorizontalAlignment="Left" Height="164" Margin="65,0,0,0" Stroke="Black" VerticalAlignment="Center" Width="400" Fill="Beige"/>
-        <Button x:Name="KnapKøkken" Content="Køkken" HorizontalAlignment="Left" Margin="891,10,0,0" VerticalAlignment="Top" Height="46" Width="99" FontSize="24" Click="KnapKøkken_Click"/>
-        <Button x:Name="KnapKasse" Content="Kasse" HorizontalAlignment="Left" Margin="787,10,0,0" VerticalAlignment="Top" Height="46" Width="99" FontSize="24" Click="KnapKasse_Click"/>
-        <Label x:Name="LBLVelkommen" Content="Velkommen til" HorizontalAlignment="Center" Margin="0,20,0,0" VerticalAlignment="Top" Width="205" Height="67" FontSize="30"/>
-        <Image x:Name="BilledeLogo" HorizontalAlignment="Left" Height="68" Margin="344,92,0,0" VerticalAlignment="Top" Width="308"/>
-        <Label x:Name="LBLPriser" Content="" HorizontalAlignment="Left" Margin="65,0,0,0" VerticalAlignment="Center" Height="164" Width="400"/>
-        <Label x:Name="LBLÅbningstider" Content="" HorizontalAlignment="Left" Margin="540,0,0,0" VerticalAlignment="Center" Height="164" Width="400"/>
-        <TextBox x:Name="TXTAntalVoksne" HorizontalAlignment="Left" Margin="178,407,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="108" Height="44"/>
-        <TextBox x:Name="TXTAntalBørn" HorizontalAlignment="Left" Margin="178,466,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="108" Height="44"/>
-        <Label Content="Antal voksne" HorizontalAlignment="Left" Margin="65,403,0,0" VerticalAlignment="Top" Height="48" Width="108" FontSize="16"/>
-        <Label Content="Antal børn" HorizontalAlignment="Left" Margin="65,462,0,0" VerticalAlignment="Top" Height="48" Width="108" FontSize="16"/>
-        <Label Content="Start din bestilling: Indtast bordnummer" HorizontalAlignment="Center" Margin="0,407,0,0" VerticalAlignment="Top" Height="50" Width="350" FontSize="18"/>
-        <TextBox x:Name="TXTBordNr" HorizontalAlignment="Left" Margin="325,464,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="175" Height="44"/>
-        <Button x:Name="KnapBegyndBestilling" Content="Begynd Bestilling" HorizontalAlignment="Left" Margin="505,462,0,0" VerticalAlignment="Top" Height="48" Width="170" FontSize="18" Click="KnapBegyndBestilling_Click"/>
-        
+        <Rectangle HorizontalAlignment="Center" Height="131" Margin="0,172,0,0"  VerticalAlignment="Top" Width="836" Fill="#fdf4ca"/>
+        <Rectangle HorizontalAlignment="Left" Height="164" Margin="518,330,0,0"  VerticalAlignment="Top" Width="400" Fill="#fdf4ca"/>
+        <Rectangle HorizontalAlignment="Left" Height="164" Margin="83,330,0,0"  VerticalAlignment="Top" Width="400" Fill="#fdf4ca"/>
+        <Button x:Name="KnapKøkken" Content="Køkken" HorizontalAlignment="Left" Margin="871,20,0,0" VerticalAlignment="Top" Height="46" Width="99" FontSize="14" Click="KnapKøkken_Click"/>
+        <Button x:Name="KnapKasse" Content="Kasse" HorizontalAlignment="Left" Margin="767,20,0,0" VerticalAlignment="Top" Height="46" Width="99" FontSize="14" Click="KnapKasse_Click"/>
+        <Label x:Name="LBLVelkommen" Content="Velkommen til" HorizontalAlignment="Center" Margin="0,23,0,0" VerticalAlignment="Top" Width="132" Height="36" FontSize="18"/>
+        <Image Source="/Images/logo.png" x:Name="BilledeLogo" HorizontalAlignment="Center" Height="106" Margin="0,55,0,0" VerticalAlignment="Top" Width="336"/>
+        <Label x:Name="LBLPriser" Content="" HorizontalAlignment="Left" Margin="718,85,0,0" VerticalAlignment="Top" Height="42" Width="262"/>
+        <Label x:Name="LBLÅbningstider" Content="" HorizontalAlignment="Left" Margin="718,134,0,0" VerticalAlignment="Top" Height="50" Width="252"/>
+        <TextBox x:Name="TXTAntalVoksne" HorizontalAlignment="Left" Margin="214,0,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Center" Width="54" Height="44"/>
+        <TextBox x:Name="TXTAntalBørn" HorizontalAlignment="Left" Margin="372,0,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Center" Width="54" Height="44"/>
+        <Label Content="Antal voksne" HorizontalAlignment="Left" Margin="106,0,0,0" VerticalAlignment="Center" Height="36" Width="108" FontSize="16"/>
+        <Label Content="Antal børn" HorizontalAlignment="Left" Margin="283,0,0,0" VerticalAlignment="Center" Height="36" Width="89" FontSize="16" RenderTransformOrigin="0.509,0.862"/>
+        <Label Content="Start din bestilling" HorizontalAlignment="Left" Margin="106,186,0,0" VerticalAlignment="Top" Height="42" Width="168" FontSize="20" RenderTransformOrigin="0.488,0.271"/>
+        <TextBox x:Name="TXTBordNr" HorizontalAlignment="Left" Margin="636,0,0,0" TextWrapping="Wrap" Text="" Width="50" Height="44"/>
+        <Button x:Name="KnapBegyndBestilling" Content="Begynd Bestilling" HorizontalAlignment="Left" Margin="718,0,0,0" VerticalAlignment="Center" Height="48" Width="170" FontSize="18" Click="KnapBegyndBestilling_Click">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="Background" Value="#85b64c"/>
+                    <Setter Property="Foreground" Value="#292929"/>
+                    <Setter Property="Padding" Value="10,5"/>
+                    <Setter Property="BorderThickness" Value="0"/>
+                    <Setter Property="BorderBrush" Value="Transparent"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                    <Setter Property="Cursor" Value="Hand"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}" CornerRadius="2" Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect BlurRadius="3" ShadowDepth="2" Color="#40000000"/>
+                        </Setter.Value>
+                    </Setter>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#f3b647"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
+        <Label Content="All You Can Eat" HorizontalAlignment="Left" Margin="94,343,0,0" VerticalAlignment="Top" Width="312" FontSize="18"/>
+        <Label Content="249,- kr for voksen (11+ år)" HorizontalAlignment="Left" Margin="94,377,0,0" VerticalAlignment="Top" Width="312" FontSize="14"/>
+        <Label Content="125,- kr for børn" HorizontalAlignment="Left" Margin="94,406,0,0" VerticalAlignment="Top" Width="312" FontSize="14"/>
+        <Label Content="*Drikkevarer og dip ikke inkluderet i prisen" HorizontalAlignment="Left" Margin="94,454,0,0" VerticalAlignment="Top" Width="312" FontSize="10"/>
+        <Label Content="Åbningstider" HorizontalAlignment="Left" Margin="537,343,0,0" VerticalAlignment="Top" Width="312" FontSize="18"/>
+        <Label Content="Lørdag: 13 - 22" HorizontalAlignment="Left" Margin="736,373,0,0" VerticalAlignment="Top" Width="152" FontSize="12"/>
+        <Label Content="Søndag: 13 - 21" HorizontalAlignment="Left" Margin="736,390,0,0" VerticalAlignment="Top" Width="152" FontSize="12"/>
+        <Label Content="Mandag: 16 - 21" HorizontalAlignment="Left" Margin="537,373,0,0" VerticalAlignment="Top" Width="156" FontSize="12"/>
+        <Label Content="Tirsdag: 16 - 21" HorizontalAlignment="Left" Margin="537,392,0,0" VerticalAlignment="Top" Width="156" FontSize="12"/>
+        <Label Content="Onsdag: 16 - 21" HorizontalAlignment="Left" Margin="537,410,0,0" VerticalAlignment="Top" Width="156" FontSize="12"/>
+        <Label Content="Torsdag: 16 - 21" HorizontalAlignment="Left" Margin="537,428,0,0" VerticalAlignment="Top" Width="156" FontSize="12"/>
+        <Label Content="Fredag: 16 - 21" HorizontalAlignment="Left" Margin="537,446,0,0" VerticalAlignment="Top" Width="156" FontSize="12"/>
+        <Label Content="Indtast bordnummer" HorizontalAlignment="Left" Margin="457,0,0,0" Height="39" Width="179" FontSize="18"/>
     </Grid>
 </Window>
