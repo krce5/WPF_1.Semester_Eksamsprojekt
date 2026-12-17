@@ -60,5 +60,12 @@ namespace WPF_1.Semester_Eksamsprojekt
 
             }
         }
+
+        private void KnapRedigerMenu_Click(object sender, RoutedEventArgs e)
+        {
+            RetMenu retMenu = new RetMenu();
+            retMenu.Show();
+            this.Close();
+        }
     }
 }
