@@ -72,6 +72,11 @@ namespace WPF_1.Semester_Eksamsprojekt
             double TotalBeløb;
             valgtBordNr = knapNr;
             string status = "";
+
+            // Rydder oplysningerne fra det forrige bord, før det nye bord vises.
+            ListBoxKasse.ItemsSource = null;
+            LblSamletPris.Content = null;
+
             bool ledig = restaurant.TjekBordLedighed(knapNr);
             if(ledig)
             {
@@ -108,40 +113,100 @@ namespace WPF_1.Semester_Eksamsprojekt
             }
         }
 
-        private void KnapBetal_Click(object sender, RoutedEventArgs e)
+        private void KnapBetal_Click(object sender, RoutedEventArgs e) //Maren
         {
-            Bestilling ValgtBesstilling = (Bestilling)ListBoxTest.SelectedItem;
-            bool accepterbestilling = restaurant.AcceptereBetaling(ValgtBesstilling.bestillingsNr);
-            if(accepterbestilling == true)
+            // Læser den bestilling, som medarbejderen har valgt i listen.
+            Bestilling valgtBestilling = (Bestilling)ListBoxTest.SelectedItem;
+            if (valgtBestilling == null)
             {
-                ListTest.Remove(ValgtBesstilling);
-                restaurant.ListeBestilling.Remove(ValgtBesstilling);
-                
+                MessageBox.Show("Vælg en bestilling, der skal betales.");
+                return;
+            }
+
+            bool accepterbestilling = restaurant.AcceptereBetaling(valgtBestilling.bestillingsNr);
+            if (accepterbestilling)
+            {
+                // Fjerner den betalte bestilling fra kasselistens visning.
+                ListTest.Remove(valgtBestilling);
+
                 MessageBox.Show(
                 "Antal bestillinger: " +
                 restaurant.ListeBestilling.Count);
-                LblBordStatus.Content = null;
+                if (valgtBestilling.bord != null)
+                {
+                    LblBordStatus.Content = "Bord: " + valgtBestilling.bord.bordNr + " Status: optaget";
+                    LblRengøring.Content = "Bordet skal rengøres";
+                }
                 LblSamletPris.Content = null;
                 ListBoxTest.ItemsSource = null;
+                ListBoxTest.ItemsSource = ListTest;
                 ListBoxKasse.ItemsSource = null;
             }
         }
-        public void HentBestillingTilBetal(string knapNr)
+        public void HentBestillingTilBetal(string knapNr) //Maren
         {
+            // Viser kun bestillingen for det bord, der lige er valgt.
+            ListBoxTest.ItemsSource = null;
+            ListTest.Clear();
+            
+
             Bord bord = restaurant.FindBord(knapNr);
+            if (bord == null || bord.bestilling == null)
+            {
+                return;
+            }
+
             Bestilling bestilling = bord.bestilling;
-            ListTest.Add(bestilling);
+            // Undgår, at den samme bestilling vises flere gange i kasselisten.
+            bool bestillingFindes = false;
+            int i = 0;
+
+            while (i < ListTest.Count)
+            {
+                if (ListTest[i].bestillingsNr == bestilling.bestillingsNr)
+                {
+                    bestillingFindes = true;
+                }
+                i++;
+            }
+
+            // Tilføjer bestillingen kun, hvis den ikke allerede findes i kasselisten.
+            if (bestillingFindes == false)
+            {
+                ListTest.Add(bestilling);
+            }
+
+            ListBoxTest.ItemsSource = null;
             ListBoxTest.ItemsSource = ListTest;
         }
 
-        private void KnapLogUd_Click(object sender, RoutedEventArgs e)
+        private void KnapLogUd_Click(object sender, RoutedEventArgs e) //Maren
         {
-
+            // Åbner forsiden med de samme restaurantdata og lukker kassesiden.
+            Forside forside = new Forside(restaurant);
+            forside.Show();
+            this.Close();
         }
 
-        private void KnapRengøring_Click(object sender, RoutedEventArgs e)
+        private void KnapRengøring_Click(object sender, RoutedEventArgs e) //Maren
         {
-            //Bord bord = restaurant.FindBord(bordNr);
+            if (valgtBordNr == "")
+            {
+                MessageBox.Show("Vælg et bord først.");
+                return;
+            }
+
+            Bord bord = restaurant.FindBord(valgtBordNr);
+            if (bord == null)
+            {
+                MessageBox.Show("Bordet blev ikke fundet.");
+                return;
+            }
+
+            //Ændre bordet fra optaget til ledigt, når rengøringen er udført.
+            bord.ledig = true;
+            LblBordStatus.Content = "Bord: " + valgtBordNr + "; Status: ledig";
+            LblRengøring.Content = "Bordet er rengjort";
         }
     }
 }

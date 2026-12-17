@@ -420,23 +420,33 @@ namespace WPF_1.Semester_Eksamsprojekt
             return totalPris;
 
         }
-        public bool AcceptereBetaling(int bestillingsNr)
+        public bool AcceptereBetaling(int bestillingsNr) //Maren
         {
             bool bestilingbetalt = BestillingBetal(bestillingsNr);
             return bestilingbetalt;
         }
        
-        public bool BestillingBetal(int bestillingsNr)
+        public bool BestillingBetal(int bestillingsNr) //Maren
         {
             Bestilling bestilling = HentBestilling(bestillingsNr);
-            bool svar = false;
-            if(bestilling !=null)
+            if (bestilling != null)
             {
+                // Markerer bestillingen som betalt.
                 bestilling.erBetalt = true;
-                svar = bestilling.erBetalt;
-                return svar;
+
+                // Fjern kun bestillingen fra bordet - bordet skal fortsat være optaget.
+                if (bestilling.bord != null)
+                {
+                    bestilling.bord.bestilling = null;
+                }
+
+                // Fjern den betalte bestilling, så den ikke kan vises igen.
+                ListeBestilling.Remove(bestilling);
+                GemBestillingerSomTxt2();
+                return true;
             }
-            return svar;
+
+            return false;
         }
     }
 }
