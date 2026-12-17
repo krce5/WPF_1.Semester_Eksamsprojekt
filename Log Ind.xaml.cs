@@ -37,7 +37,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             int Type = restaurant.LogInd(Brugernavn, Adgangskode);
             if (Type == 1)
             {
-                Køkkenside køkkenside = new Køkkenside();
+                Køkkenside køkkenside = new Køkkenside(restaurant);
                 køkkenside.Show();
                 this.Close();
 

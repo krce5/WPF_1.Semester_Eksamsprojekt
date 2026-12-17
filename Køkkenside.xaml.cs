@@ -18,9 +18,32 @@ namespace WPF_1.Semester_Eksamsprojekt
     /// </summary>
     public partial class Køkkenside : Window
     {
+        private Restaurant restaurant;
         public Køkkenside()
         {
             InitializeComponent();
+            this.restaurant = new Restaurant();
+           
+        }
+        public Køkkenside(Restaurant restaurant)
+        {
+            InitializeComponent();
+            this.restaurant = restaurant;
+            ListBoxSeBord.ItemsSource = restaurant.ListeBord;
+        }
+
+        private void KnapLogUd_Click(object sender, RoutedEventArgs e) 
+        {
+            Forside forside = new Forside(restaurant);
+            forside.Show();
+            this.Close();
+        }
+
+        private void KnapVisRetter_Click(object sender, RoutedEventArgs e) 
+        {
+            Bord valgteBord = (Bord)ListBoxSeBord.SelectedItem;
+            List<Retter> ListeRetterKlar = restaurant.VisIkkeFærdigeRetter(valgteBord.bordNr);
+            ListBoxRetter.ItemsSource = ListeRetterKlar;
         }
     }
 }

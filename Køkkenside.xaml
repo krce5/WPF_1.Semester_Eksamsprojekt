@@ -7,7 +7,15 @@
         mc:Ignorable="d"
         Title="Køkkenside" Height="450" Width="800">
     <Grid>
-        <Label x:Name="LblKøkken" Content="Køkken" HorizontalAlignment="Left" Margin="301,0,0,0" VerticalAlignment="Center" Width="132"/>
-
+        <ListBox x:Name="ListBoxSeBord" HorizontalAlignment="Left" Height="304" Margin="134,79,0,0" VerticalAlignment="Top" Width="197" d:ItemsSource="{d:SampleData ItemCount=5}"/>
+        <ListBox x:Name="ListBoxRetter" HorizontalAlignment="Left" Height="304" Margin="369,79,0,0" VerticalAlignment="Top" Width="197" d:ItemsSource="{d:SampleData ItemCount=5}"/>
+        <Label Content="Bestillinger" HorizontalAlignment="Left" Height="28" Margin="369,6,0,0" VerticalAlignment="Top" Width="197"/>
+        <Label Content="Bord" HorizontalAlignment="Left" Height="28" Margin="134,6,0,0" VerticalAlignment="Top" Width="197"/>
+        <Button x:Name="KnapMærkerSomFærdig" Content="Mærker som færdig" HorizontalAlignment="Left" Height="38" Margin="369,388,0,0" VerticalAlignment="Top" Width="197"/>
+        <Button x:Name="KnapLogUd" Content="Log Ud" HorizontalAlignment="Left" Height="27" Margin="655,10,0,0" VerticalAlignment="Top" Width="135" Click="KnapLogUd_Click"/>
+        <Button x:Name="KnapRedigerMenu" Content="Rediger Menu" HorizontalAlignment="Left" Height="36" Margin="642,388,0,0" VerticalAlignment="Top" Width="148"/>
+        <Label x:Name="LblFeedBack" Content="" HorizontalAlignment="Left" Height="37" Margin="54,37,0,0" VerticalAlignment="Top" Width="236"/>
+        <Label x:Name="LblBordNr" Content="" HorizontalAlignment="Left" Height="30" Margin="369,34,0,0" VerticalAlignment="Top" Width="197"/>
+        <Button x:Name="KnapVisRetter" Content="Vis Retter" HorizontalAlignment="Left" Height="36" Margin="134,388,0,0" VerticalAlignment="Top" Width="197" Click="KnapVisRetter_Click"/>
     </Grid>
 </Window>

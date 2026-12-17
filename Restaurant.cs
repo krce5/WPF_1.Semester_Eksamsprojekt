@@ -6,6 +6,7 @@ using System.Security.RightsManagement;
 using System.Text;
 using System.Web;
 using System.Windows;
+using System.Windows.Controls;
 
 //Mobprogrammering: vi har kodet alt sammen.
 //Navnene i kommentarerne repræsentere personen, der har skrivet koden.
@@ -448,5 +449,39 @@ namespace WPF_1.Semester_Eksamsprojekt
 
             return false;
         }
-    }
+        public List<Retter> VisIkkeFærdigeRetter(int bordNr) // Tobias
+        {
+            string BordNr = Convert.ToString(bordNr);
+            Bord bord = FindBord(BordNr);
+            int bestillingsNr = bord.bestilling.bestillingsNr;
+            Bestilling bestilling = HentBestilling(bestillingsNr);
+            List<Retter> ListHentRetterKlar = new List<Retter>();
+            ListHentRetterKlar = HentBestilteRetter(bestillingsNr);
+
+            return ListHentRetterKlar;
+        }
+        public List<Retter> HentBestilteRetter(int bestillingsNr) // Tobias
+        {
+            List<Retter> ListBestillingRetter = new List<Retter>();
+            int i = 0;
+            Bestilling bestilling = HentBestilling(bestillingsNr);
+            if (bestilling != null)
+            {
+                while (i < bestilling.ListeBestilteRetter.Count)
+                {
+                    if (bestilling.bestillingsNr == bestillingsNr)
+                    {
+                        ListBestillingRetter.Add(bestilling.ListeBestilteRetter[i]);
+                    }
+
+                    i++;
+                }
+                return ListBestillingRetter;
+            }
+            else
+            {
+                return null;
+            }
+        }
+    } 
 }
