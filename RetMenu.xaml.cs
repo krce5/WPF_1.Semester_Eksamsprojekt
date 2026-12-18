@@ -27,7 +27,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             this.bestillingsSide = bestillingsSide;
             this.restaurant = restaurant;
             ListBoxMenu.ItemsSource = restaurant.ListeRetter;
-            MessageBox.Show(restaurant.ListeRetter.Count.ToString());
+            //MessageBox.Show(restaurant.ListeRetter.Count.ToString());
 
         }
         private void KnapDrikkevarer_Click(object sender, RoutedEventArgs e)
@@ -46,19 +46,29 @@ namespace WPF_1.Semester_Eksamsprojekt
             string KategoriIndhold = TxtBeskrivelse.Text;
             bool erFærdig = false;
 
-            double pris = Convert.ToDouble(Pris);
-            int kategoriID = Int32.Parse(KategoriID);
+            if (Navn == "" || KategoriID == "" || Pris == "" || KategoriIndhold == "")
+            {
+                LblBesked.Content = "Uldfyld alle felter.";
+                LblBesked.Foreground = Brushes.Red;
+            }
+            else
+            {
 
-            Retter ret = restaurant.OpretRet(Navn, kategoriID, pris, KategoriIndhold, erFærdig);
-            restaurant.ListeRetter.Add(ret);
+                double pris = Convert.ToDouble(Pris);
+                int kategoriID = Int32.Parse(KategoriID);
 
-            ListBoxMenu.ItemsSource = null;
-            ListBoxMenu.ItemsSource = restaurant.ListeRetter;
-            TxtNavn.Text = null;
-            TxtKategori.Text = null;
-            TxtBeskrivelse.Text = null;
-            TxtPris.Text = null;
-            LblBesked.Content = "Retten er nu tilføjet til menuen";
+                Retter ret = restaurant.OpretRet(Navn, kategoriID, pris, KategoriIndhold, erFærdig);
+                restaurant.ListeRetter.Add(ret);
+
+                ListBoxMenu.ItemsSource = null;
+                ListBoxMenu.ItemsSource = restaurant.ListeRetter;
+                TxtNavn.Text = null;
+                TxtKategori.Text = null;
+                TxtBeskrivelse.Text = null;
+                TxtPris.Text = null;
+                LblBesked.Content = "Retten er nu tilføjet til menuen";
+                LblBesked.Foreground = Brushes.Black;
+            }
         }
 
         private void KnapFjern_Click(object sender, RoutedEventArgs e)
@@ -66,10 +76,18 @@ namespace WPF_1.Semester_Eksamsprojekt
             Retter ValgtRet = (Retter)ListBoxMenu.SelectedItem;
             if (ValgtRet != null)
             {
-                restaurant.ListeRetter.Remove(ValgtRet);
+                MessageBoxResult svar = MessageBox.Show(
+                    "Er du sikker på, at du vil fjerne retten fra menuen?",
+                    "Bekræft dit valg",
+                    MessageBoxButton.OKCancel);
 
-                ListBoxMenu.ItemsSource = null;
-                ListBoxMenu.ItemsSource = restaurant.ListeRetter;
+                if(svar== MessageBoxResult.OK)
+                {
+                    restaurant.ListeRetter.Remove(ValgtRet);
+
+                    ListBoxMenu.ItemsSource = null;
+                    ListBoxMenu.ItemsSource = restaurant.ListeRetter;
+                }
             }
         }
 

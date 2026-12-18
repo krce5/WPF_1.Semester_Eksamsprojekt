@@ -46,7 +46,8 @@ namespace WPF_1.Semester_Eksamsprojekt
 
             if (kundensBordNr == "" || AntalVoksne == "" || AntalBørn == "" )
             {
-                LBLPriser.Content = "Udfyld alle felter.";
+                LblBesked.Content = "Udfyld alle felter.";
+                LblBesked.Foreground = Brushes.Red;
             }
             else
             {
@@ -62,7 +63,8 @@ namespace WPF_1.Semester_Eksamsprojekt
                 }
                 else
                 {
-                    LBLPriser.Content = "Bordet er optaget. Prøv en anden.";
+                    LblBesked.Content = "Bordet er optaget. Prøv en anden.";
+                    LblBesked.Foreground = Brushes.Red;
                 }
             }
         }

@@ -38,10 +38,17 @@ namespace WPF_1.Semester_Eksamsprojekt
 
         private void KnapTilbage_Click(object sender, RoutedEventArgs e)
         {
-            //husk at tilføje et eller andet advarsel til brugeren ELLER slet den senere
-            Forside forside = new Forside(restaurant);
-            forside.Show();
-            this.Close();
+            MessageBoxResult svar = MessageBox.Show(
+                "Er du sikker på, at du vil gå tilbage? Det vil ikke være muligt at bestille retter bagefter.",
+                "Advarsel",
+                MessageBoxButton.OKCancel);
+
+            if (svar == MessageBoxResult.OK)
+            {
+                Forside forside = new Forside(restaurant);
+                forside.Show();
+                this.Close();
+            }
         }
 
         public void KnapDrikkevarer_Click(object sender, RoutedEventArgs e)

@@ -14,8 +14,6 @@
         <Button x:Name="KnapKasse" Content="Kasse" HorizontalAlignment="Left" Margin="767,20,0,0" VerticalAlignment="Top" Height="46" Width="99" FontSize="14" Click="KnapKasse_Click"/>
         <Label x:Name="LBLVelkommen" Content="Velkommen til" HorizontalAlignment="Center" Margin="0,23,0,0" VerticalAlignment="Top" Width="132" Height="36" FontSize="18"/>
         <Image Source="/Images/logo.png" x:Name="BilledeLogo" HorizontalAlignment="Center" Height="106" Margin="0,55,0,0" VerticalAlignment="Top" Width="336"/>
-        <Label x:Name="LBLPriser" Content="" HorizontalAlignment="Left" Margin="718,85,0,0" VerticalAlignment="Top" Height="42" Width="262"/>
-        <Label x:Name="LBLÅbningstider" Content="" HorizontalAlignment="Left" Margin="636,370,0,0" VerticalAlignment="Top" Height="50" Width="252"/>
         <TextBox x:Name="TXTAntalVoksne" HorizontalAlignment="Left" Margin="214,430,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="54" Height="44"/>
         <TextBox x:Name="TXTAntalBørn" HorizontalAlignment="Left" Margin="372,430,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="54" Height="44"/>
         <Label Content="Antal voksne" HorizontalAlignment="Left" Margin="106,434,0,0" VerticalAlignment="Top" Height="36" Width="108" FontSize="16"/>
@@ -68,5 +66,6 @@
         <Label Content="Torsdag: 16 - 21" HorizontalAlignment="Left" Margin="537,278,0,0" VerticalAlignment="Top" Width="156" FontSize="12"/>
         <Label Content="Fredag: 16 - 21" HorizontalAlignment="Left" Margin="537,296,0,0" VerticalAlignment="Top" Width="156" FontSize="12"/>
         <Label Content="Indtast bordnummer" HorizontalAlignment="Left" Margin="457,432,0,0" VerticalAlignment="Top" Height="40" Width="179" FontSize="18"/>
+        <Label x:Name="LblBesked" Content="" HorizontalAlignment="Left" Margin="314,392,0,0" VerticalAlignment="Top" Width="606"/>
     </Grid>
 </Window>

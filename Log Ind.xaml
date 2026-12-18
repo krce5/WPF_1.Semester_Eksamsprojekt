@@ -14,7 +14,7 @@
         <Label x:Name="LblBrugernavn" Content="Brugernavn" HorizontalAlignment="Center" Margin="0,139,0,0" VerticalAlignment="Top" Width="164"/>
         <Label x:Name="LblAdgangskode" Content="Adgangskode" HorizontalAlignment="Center" Margin="0,206,0,0" VerticalAlignment="Top" Width="164"/>
         <Image Source="/Images/logo.png" x:Name="ImageLogo" HorizontalAlignment="Center" Height="86" Margin="0,40,0,0" VerticalAlignment="Top" Width="246"/>
-        <Label x:Name="LblFejlBesked" Content="" HorizontalAlignment="Left" Margin="318,267,0,0" VerticalAlignment="Top" Width="270"/>
+        <Label x:Name="LblFejlBesked" Content="" HorizontalAlignment="Left" Margin="326,267,0,0" VerticalAlignment="Top" Width="270"/>
 
 
 

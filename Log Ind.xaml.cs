@@ -55,7 +55,8 @@ namespace WPF_1.Semester_Eksamsprojekt
             }
             else 
             {
-                LblFejlBesked.Content = "Forkert brugernavn eller adgangskode!";
+                LblFejlBesked.Content = "Forkert brugernavn eller adgangskode";
+                LblFejlBesked.Foreground = Brushes.Red;
             }
             
         }
