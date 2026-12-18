@@ -34,7 +34,6 @@ namespace WPF_1.Semester_Eksamsprojekt
             string knapNr = "1";
             VisBestilling(knapNr);
             HentBestillingTilBetal(knapNr);
-            
         }
    
 
@@ -63,6 +62,76 @@ namespace WPF_1.Semester_Eksamsprojekt
         private void KnapBord5_Click(object sender, RoutedEventArgs e)
         {
             string knapNr = "5";
+            VisBestilling(knapNr);
+            HentBestillingTilBetal(knapNr);
+        }
+
+        private void KnapBord6_Click(object sender, RoutedEventArgs e)
+        {
+            string knapNr = "6";
+            VisBestilling(knapNr);
+            HentBestillingTilBetal(knapNr);
+        }
+
+        private void KnapBord7_Click(object sender, RoutedEventArgs e)
+        {
+            string knapNr = "7";
+            VisBestilling(knapNr);
+            HentBestillingTilBetal(knapNr);
+        }
+
+        private void KnapBord8_Click(object sender, RoutedEventArgs e)
+        {
+            string knapNr = "8";
+            VisBestilling(knapNr);
+            HentBestillingTilBetal(knapNr);
+        }
+
+        private void KnapBord9_Click(object sender, RoutedEventArgs e)
+        {
+            string knapNr = "9";
+            VisBestilling(knapNr);
+            HentBestillingTilBetal(knapNr);
+        }
+
+        private void KnapBord10_Click(object sender, RoutedEventArgs e)
+        {
+            string knapNr = "10";
+            VisBestilling(knapNr);
+            HentBestillingTilBetal(knapNr);
+        }
+
+        private void KnapBord11_Click(object sender, RoutedEventArgs e)
+        {
+            string knapNr = "11";
+            VisBestilling(knapNr);
+            HentBestillingTilBetal(knapNr);
+        }
+
+        private void KnapBord12_Click(object sender, RoutedEventArgs e)
+        {
+            string knapNr = "12";
+            VisBestilling(knapNr);
+            HentBestillingTilBetal(knapNr);
+        }
+
+        private void KnapBord13_Click(object sender, RoutedEventArgs e)
+        {
+            string knapNr = "13";
+            VisBestilling(knapNr);
+            HentBestillingTilBetal(knapNr);
+        }
+
+        private void KnapBord14_Click(object sender, RoutedEventArgs e)
+        {
+            string knapNr = "14";
+            VisBestilling(knapNr);
+            HentBestillingTilBetal(knapNr);
+        }
+
+        private void KnapBord15_Click(object sender, RoutedEventArgs e)
+        {
+            string knapNr = "15";
             VisBestilling(knapNr);
             HentBestillingTilBetal(knapNr);
         }
@@ -102,19 +171,16 @@ namespace WPF_1.Semester_Eksamsprojekt
 
                         ListBoxKasse.ItemsSource = bestilling.ListeBestilteRetter;
                         LblSamletPris.Content = "Samlet pris: " + TotalBeløb + " kr.";
-
                     }
                     else
                     {
                         CarlosSHjælpeKasse.Content = status;
-
                     }
                 }
                 else
                 {
                     status = "Bord: " + knapNr + "   Status: Optaget";
                     CarlosSHjælpeKasse.Content = status;
-
                 }
             }
         }
@@ -125,7 +191,8 @@ namespace WPF_1.Semester_Eksamsprojekt
             Bestilling valgtBestilling = (Bestilling)ListBoxTest.SelectedItem;
             if (valgtBestilling == null)
             {
-                MessageBox.Show("Vælg en bestilling, der skal betales.");
+                LblBesked.Content = "Vælg en bestilling, der skal betales.";
+                LblBesked.Foreground = Brushes.Red;
                 return;
             }
 
@@ -143,6 +210,7 @@ namespace WPF_1.Semester_Eksamsprojekt
                 {
                     CarlosSHjælpeKasse.Content = "Bord: " + valgtBestilling.bord.bordNr + " Status: optaget";
                     LblRengøring.Content = "Bordet skal rengøres";
+                    LblRengøring.Foreground = Brushes.Red;
                 }
                 LblSamletPris.Content = null;
                 ListBoxTest.ItemsSource = null;
@@ -156,7 +224,6 @@ namespace WPF_1.Semester_Eksamsprojekt
             ListBoxTest.ItemsSource = null;
             ListTest.Clear();
             
-
             Bord bord = restaurant.FindBord(knapNr);
             if (bord == null || bord.bestilling == null)
             {
@@ -197,18 +264,19 @@ namespace WPF_1.Semester_Eksamsprojekt
 
         private void KnapRengøring_Click(object sender, RoutedEventArgs e) //Maren
         {
-            //Bestilling valgtBestilling = (Bestilling)ListBoxTest.SelectedItem;
             Bord bord = restaurant.FindBord(valgtBordNr);
             if(acceptereBetaling)
             {
                 if (valgtBordNr == "")
                 {
-                    MessageBox.Show("Vælg et bord først.");
+                    LblBesked.Content = "Vælg et bord først.";
+                    LblBesked.Foreground = Brushes.Red;
                     return;
                 }
                 if (bord == null)
                 {
-                    MessageBox.Show("Bordet blev ikke fundet.");
+                    LblBesked.Content = "Bordet blev ikke fundet.";
+                    LblBesked.Foreground = Brushes.Red;
                     return;
                 }
 
@@ -217,15 +285,18 @@ namespace WPF_1.Semester_Eksamsprojekt
 
                 CarlosSHjælpeKasse.Content = "Bord: " + valgtBordNr + "; Status: ledig";
                 LblRengøring.Content = "Bordet er rengjort";
-               // ListTest.Remove(valgtBestilling);
+                LblRengøring.Foreground = Brushes.Black;
             }
             else
             {
-                LblRengøring.Content = "Du kan ikke rengøre et bord uden de har betalt";
+                LblRengøring.Content = "Bestilling er ikke betalt.";
+                LblRengøring.Foreground = Brushes.Red;
 
             }
 
             
         }
+
+
     }
 }
