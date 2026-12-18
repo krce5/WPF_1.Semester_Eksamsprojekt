@@ -62,7 +62,9 @@ namespace WPF_1.Semester_Eksamsprojekt
 
         private void KnapTilbage_Click(object sender, RoutedEventArgs e)
         {
-
+            Forside forside = new Forside();
+            forside.Show();
+            this.Close();
         }
     }
 }

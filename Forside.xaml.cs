@@ -41,10 +41,9 @@ namespace WPF_1.Semester_Eksamsprojekt
         private void KnapBegyndBestilling_Click(object sender, RoutedEventArgs e) //Bastian
         {
             string kundensBordNr = TXTBordNr.Text;
-            
             string AntalBørn = TXTAntalBørn.Text;
             string AntalVoksne = TXTAntalVoksne.Text;
-
+            
             //bool bestillingBegyndt = restaurant.StartBestilling(AntalVoksne, AntalBørn, kundensBordNr);
             Bestilling bestilling = restaurant.StartBestilling(AntalVoksne, AntalBørn, kundensBordNr);
 
