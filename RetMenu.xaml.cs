@@ -15,7 +15,7 @@ namespace WPF_1.Semester_Eksamsprojekt
     /// <summary>
     /// Interaction logic for RetMenu.xaml
     /// </summary>
-    public partial class RetMenu : Window
+    public partial class RetMenu : Window // Tobias
     {
         Bestilling bestilling;
         BestillingsSide bestillingsSide;
@@ -59,6 +59,60 @@ namespace WPF_1.Semester_Eksamsprojekt
             TxtBeskrivelse.Text = null;
             TxtPris.Text = null;
             LblBesked.Content = "Retten er nu tilføjet til menuen";
+        }
+
+        private void KnapFjern_Click(object sender, RoutedEventArgs e)
+        {
+            Retter ValgtRet = (Retter)ListBoxMenu.SelectedItem;
+            if (ValgtRet != null)
+            {
+                restaurant.ListeRetter.Remove(ValgtRet);
+
+                ListBoxMenu.ItemsSource = null;
+                ListBoxMenu.ItemsSource = restaurant.ListeRetter;
+            }
+        }
+
+        private void KnapSæson_Click(object sender, RoutedEventArgs e)
+        {
+            int knapID = 2;
+            ListBoxMenu.ItemsSource = null;
+            ListBoxMenu.ItemsSource = restaurant.Filter(knapID);
+        }
+
+        private void KnapKød_Click(object sender, RoutedEventArgs e)
+        {
+            int knapID = 3;
+            ListBoxMenu.ItemsSource = null;
+            ListBoxMenu.ItemsSource = restaurant.Filter(knapID);
+        }
+
+        private void KnapFisk_Click(object sender, RoutedEventArgs e)
+        {
+            int knapID = 4;
+            ListBoxMenu.ItemsSource = null;
+            ListBoxMenu.ItemsSource = restaurant.Filter(knapID);
+        }
+
+        private void KnapVegetar_Click(object sender, RoutedEventArgs e)
+        {
+            int knapID = 5;
+            ListBoxMenu.ItemsSource = null;
+            ListBoxMenu.ItemsSource = restaurant.Filter(knapID);
+        }
+
+        private void KnapBørn_Click(object sender, RoutedEventArgs e)
+        {
+            int knapID = 6;
+            ListBoxMenu.ItemsSource = null;
+            ListBoxMenu.ItemsSource = restaurant.Filter(knapID);
+        }
+
+        private void KnapTilbage_Click(object sender, RoutedEventArgs e)
+        {
+            Køkkenside køkkenside = new Køkkenside(restaurant, bestilling, bestillingsSide);
+            køkkenside.Show();
+            this.Close();
         }
     }
 }

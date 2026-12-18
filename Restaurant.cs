@@ -13,7 +13,7 @@ using System.Windows.Controls;
 namespace WPF_1.Semester_Eksamsprojekt
 {
     
-    public class Restaurant //Bastian
+    public class Restaurant //Bastian Tobias
     {
         public List<Bestilling> ListeBestilling = new List<Bestilling>();
         public List<Bord> ListeBord = new List<Bord>();
