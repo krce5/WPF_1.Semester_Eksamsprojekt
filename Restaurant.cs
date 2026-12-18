@@ -23,13 +23,9 @@ namespace WPF_1.Semester_Eksamsprojekt
         
         Retter r1 = new Retter ( "Coca cola zero", 1, 40, "Lækkert sukkerfri læskedrink", false);
         Retter r2 = new Retter("Hosomaki", 5, 0, "Hosomaki sushi uden fisk", false);
-
         Retter r3 = new Retter("Pølser med pomfritter", 6, 0, "2 små pølser og pomfritter i børnestørrelse", false);
-
         Retter r4 = new Retter("Pho Bo Suppe", 2, 0, "Vietnamesisk nudel suppe med langtidskogt fond, oksekød og oksekødskugler. Serveres med frisk grønt og urter.", false);
-
         Retter r5 = new Retter("Uramaki Savory Bite", 3, 0, "Crispy chicken med agurk, purløg, chilli mayo, teriyaki & kimchi-sesam", false);
-
         Retter r6 = new Retter("Nudler med tofu og rejer", 4, 0, "Friske grønt, teriyaki sovs og edamame bønner.", false);
         Bord b1 = new Bord { bordNr = 1 , ledig = true};
         Bord b2 = new Bord { bordNr = 2, ledig = true };
