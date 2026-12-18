@@ -20,11 +20,15 @@ namespace WPF_1.Semester_Eksamsprojekt
     public partial class Forside : Window
     {
         Restaurant restaurant;
+        Bestilling bestilling;
+        BestillingsSide bestillingsSide;
 
         public Forside() //Bastian
         {
             InitializeComponent();
             this.restaurant = new Restaurant(); //her laver vi restaurant objektet og gemmer alt
+            this.bestilling = bestilling;
+            this.bestillingsSide = bestillingsSide;
 
             Bord b1 = new Bord();
             b1.bordNr = 1;
@@ -98,14 +102,14 @@ namespace WPF_1.Semester_Eksamsprojekt
 
         private void KnapKasse_Click(object sender, RoutedEventArgs e) //Maren
         {
-            Log_Ind logind = new Log_Ind(restaurant);
+            Log_Ind logind = new Log_Ind(restaurant, bestilling, bestillingsSide);
             logind.Show();
             this.Close();
         }
 
         private void KnapKøkken_Click(object sender, RoutedEventArgs e) //Maren
         {
-            Log_Ind logind = new Log_Ind(restaurant);
+            Log_Ind logind = new Log_Ind(restaurant, bestilling, bestillingsSide);
             logind.Show();
             this.Close();
         }
