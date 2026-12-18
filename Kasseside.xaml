@@ -188,7 +188,7 @@
             </Button.RenderTransform>
         </Button>
         <Image Source="/Images/logo.png" x:Name="ImageLogo" HorizontalAlignment="Left" Height="56" Margin="169,10,0,0" VerticalAlignment="Top" Width="202"/>
-        <ListBox x:Name="ListBoxKasse" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="48,194,75,97" Grid.Column="1"/>
+        <ListBox x:Name="ListBoxKasse" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="48,210,75,97" Grid.Column="1"/>
         <Label x:Name="LblSamletPris" Content="Samlet pris:" HorizontalAlignment="Left" Margin="263,436,0,0" VerticalAlignment="Top" Width="188" Height="33" Grid.Column="1"/>
         <Button x:Name="KnapBetal" Content="Betal" HorizontalAlignment="Left" Margin="263,464,0,0" VerticalAlignment="Top" Height="37" Width="188"  Grid.Column="1" Click="KnapBetal_Click" >
             <Button.Style>
@@ -223,13 +223,13 @@
                 </Style>
             </Button.Style>
         </Button>
-        <Label x:Name="LblBordStatus" Content="" HorizontalAlignment="Left" Margin="48,37,0,0" VerticalAlignment="Top" Width="403" Height="49" Grid.Column="1"/>
         <Label x:Name="LBLbord1" Content="Label" HorizontalAlignment="Left" Margin="23,203,0,0" VerticalAlignment="Top" Width="141"/>
         <Label x:Name="LBLbord3" Content="Label" HorizontalAlignment="Left" Margin="190,198,0,0" VerticalAlignment="Top" Width="156"/>
-        <Label x:Name="LblRengøring" Content="Bordets status:" HorizontalAlignment="Left" Margin="48,436,0,0" VerticalAlignment="Top" Width="180" Height="33" Grid.Column="1"/>
+        <Label x:Name="LblRengøring" Content="Bordets status:" HorizontalAlignment="Left" Margin="48,436,0,0" VerticalAlignment="Top" Width="213" Height="33" Grid.Column="1"/>
         <Button x:Name="KnapRengøring" Content="Rengjort" HorizontalAlignment="Left" Margin="48,464,0,0" VerticalAlignment="Top" Height="37" Width="180"  Grid.Column="1" Click="KnapRengøring_Click" />
-        <ListBox x:Name="ListBoxTest" Grid.Column="1" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="48,114,75,371"/>
-        <Label Content="Bestilling" HorizontalAlignment="Left" Margin="48,86,0,0" VerticalAlignment="Top" Width="403" Grid.Column="1" FontSize="12"/>
-        <Label Content="Bestilte retter" HorizontalAlignment="Left" Margin="48,166,0,0" VerticalAlignment="Top" Width="403" Grid.Column="1" FontSize="12"/>
+        <ListBox x:Name="ListBoxTest" Grid.Column="1" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="48,130,75,355"/>
+        <Label Content="Bestilling" HorizontalAlignment="Left" Margin="48,104,0,0" VerticalAlignment="Top" Width="403" Grid.Column="1" FontSize="12"/>
+        <Label Content="Bestilte retter" HorizontalAlignment="Left" Margin="48,184,0,0" VerticalAlignment="Top" Width="403" Grid.Column="1" FontSize="12"/>
+        <Label x:Name="CarlosSHjælpeKasse" Content="" HorizontalAlignment="Left" Height="64" Margin="48,35,0,0" VerticalAlignment="Top" Width="426" Grid.Column="1"/>
     </Grid>
 </Window>

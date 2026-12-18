@@ -32,6 +32,16 @@ namespace WPF_1.Semester_Eksamsprojekt
         Bord b3 = new Bord { bordNr = 3, ledig = false };
         Bord b4 = new Bord { bordNr = 4, ledig = true };
         Bord b5 = new Bord { bordNr = 5, ledig = true };
+        Bord b6 = new Bord { bordNr = 1, ledig = true };
+        Bord b7 = new Bord { bordNr = 2, ledig = true };
+        Bord b8 = new Bord { bordNr = 3, ledig = true };
+        Bord b9 = new Bord { bordNr = 4, ledig = true };
+        Bord b10 = new Bord { bordNr = 5, ledig = true };
+        Bord b11 = new Bord { bordNr = 1, ledig = true };
+        Bord b12 = new Bord { bordNr = 2, ledig = true };
+        Bord b13 = new Bord { bordNr = 3, ledig = true };
+        Bord b14 = new Bord { bordNr = 4, ledig = true };
+        Bord b15 = new Bord { bordNr = 5, ledig = true };
         Medarbejder m1 = new Medarbejder { brugernavn = "Carlos", adgangskode = "123", type = 1 };
         Medarbejder m2 = new Medarbejder { brugernavn = "Svend", adgangskode = "456", type = 2 };
         Medarbejder m3 = new Medarbejder { brugernavn = "Hanne", adgangskode = "789", type = 3 };
@@ -51,6 +61,16 @@ namespace WPF_1.Semester_Eksamsprojekt
             ListeBord.Add(b3);
             ListeBord.Add(b4);
             ListeBord.Add(b5);
+            ListeBord.Add(b6);
+            ListeBord.Add(b7);
+            ListeBord.Add(b8);
+            ListeBord.Add(b9);
+            ListeBord.Add(b10);
+            ListeBord.Add(b11);
+            ListeBord.Add(b12);
+            ListeBord.Add(b13);
+            ListeBord.Add(b14);
+            ListeBord.Add(b15);
         }
         
         public bool TjekBordLedighed(string bordNr) //Bastian
