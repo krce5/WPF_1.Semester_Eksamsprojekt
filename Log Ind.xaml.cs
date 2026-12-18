@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing.Printing;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -21,13 +22,17 @@ namespace WPF_1.Semester_Eksamsprojekt
     public partial class Log_Ind : Window
     {
         private Restaurant restaurant;
+        private Bestilling bestilling;
+        private BestillingsSide bestillingsSide;
         private string brugernavn = "";
         private string adgangskode = "";
         private int type;
-        public Log_Ind(Restaurant restaurant)
+        public Log_Ind(Restaurant restaurant, Bestilling bestilling, BestillingsSide bestillingsSide)
         {
             InitializeComponent();
             this.restaurant = restaurant;
+            this.bestilling = bestilling;
+            this.bestillingsSide = bestillingsSide;
         }
 
         private void KnapLogInd_Click(object sender, RoutedEventArgs e)
@@ -37,7 +42,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             int Type = restaurant.LogInd(Brugernavn, Adgangskode);
             if (Type == 1)
             {
-                Køkkenside køkkenside = new Køkkenside(restaurant);
+                Køkkenside køkkenside = new Køkkenside(restaurant, bestilling, bestillingsSide);
                 køkkenside.Show();
                 this.Close();
 

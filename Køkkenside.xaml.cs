@@ -19,6 +19,8 @@ namespace WPF_1.Semester_Eksamsprojekt
     public partial class Køkkenside : Window
     {
         private Restaurant restaurant;
+        Bestilling bestilling;
+        BestillingsSide bestillingsSide;
         public List<Retter> ListeRetterKlar = new List<Retter>();
         public Køkkenside()
         {
@@ -26,10 +28,12 @@ namespace WPF_1.Semester_Eksamsprojekt
             this.restaurant = new Restaurant();
            
         }
-        public Køkkenside(Restaurant restaurant)
+        public Køkkenside(Restaurant restaurant, Bestilling bestilling, BestillingsSide bestillingside)
         {
             InitializeComponent();
             this.restaurant = restaurant;
+            this.bestilling = bestilling;
+            this.bestillingsSide = bestillingside;
             ListBoxSeBord.ItemsSource = restaurant.ListeBord;
             
         }
@@ -63,7 +67,7 @@ namespace WPF_1.Semester_Eksamsprojekt
 
         private void KnapRedigerMenu_Click(object sender, RoutedEventArgs e)
         {
-            RetMenu retMenu = new RetMenu();
+            RetMenu retMenu = new RetMenu(bestilling, bestillingsSide, restaurant);
             retMenu.Show();
             this.Close();
         }
