@@ -12,6 +12,7 @@ using System.Windows.Controls;
 //Navnene i kommentarerne repræsentere personen, der har skrivet koden.
 namespace WPF_1.Semester_Eksamsprojekt
 {
+    
     public class Restaurant //Bastian
     {
         public List<Bestilling> ListeBestilling = new List<Bestilling>();
@@ -19,8 +20,42 @@ namespace WPF_1.Semester_Eksamsprojekt
         public List<Medarbejder> ListeMedarbejder = new List<Medarbejder>();
 
         public List<Retter> ListeRetter = new List<Retter>();
-
         
+        Retter r1 = new Retter ( "Coca cola zero", 1, 40, "Lækkert sukkerfri læskedrink", false);
+        Retter r2 = new Retter("Hosomaki", 5, 0, "Hosomaki sushi uden fisk", false);
+
+        Retter r3 = new Retter("Pølser med pomfritter", 6, 0, "2 små pølser og pomfritter i børnestørrelse", false);
+
+        Retter r4 = new Retter("Pho Bo Suppe", 2, 0, "Vietnamesisk nudel suppe med langtidskogt fond, oksekød og oksekødskugler. Serveres med frisk grønt og urter.", false);
+
+        Retter r5 = new Retter("Uramaki Savory Bite", 3, 0, "Crispy chicken med agurk, purløg, chilli mayo, teriyaki & kimchi-sesam", false);
+
+        Retter r6 = new Retter("Nudler med tofu og rejer", 4, 0, "Friske grønt, teriyaki sovs og edamame bønner.", false);
+        Bord b1 = new Bord { bordNr = 1 , ledig = true};
+        Bord b2 = new Bord { bordNr = 2, ledig = true };
+        Bord b3 = new Bord { bordNr = 3, ledig = false };
+        Bord b4 = new Bord { bordNr = 4, ledig = true };
+        Bord b5 = new Bord { bordNr = 5, ledig = true };
+        Medarbejder m1 = new Medarbejder { brugernavn = "Carlos", adgangskode = "123", type = 1 };
+        Medarbejder m2 = new Medarbejder { brugernavn = "Svend", adgangskode = "456", type = 2 };
+        Medarbejder m3 = new Medarbejder { brugernavn = "Hanne", adgangskode = "789", type = 3 };
+        public Restaurant()
+        {
+            ListeMedarbejder.Add(m1);
+            ListeMedarbejder.Add(m2);
+            ListeMedarbejder.Add(m3);
+            ListeRetter.Add(r1);
+            ListeRetter.Add(r2);
+            ListeRetter.Add(r3);
+            ListeRetter.Add(r4);
+            ListeRetter.Add(r5);
+            ListeRetter.Add(r6);
+            ListeBord.Add(b1);
+            ListeBord.Add(b2);
+            ListeBord.Add(b3);
+            ListeBord.Add(b4);
+            ListeBord.Add(b5);
+        }
         
         public bool TjekBordLedighed(string bordNr) //Bastian
         {
@@ -277,7 +312,6 @@ namespace WPF_1.Semester_Eksamsprojekt
 
         public List<Retter> Filter(int knapID) //Kristine
         {
-            Retter retter = new Retter();
             List<Retter> ListeFilterMenu = new List<Retter>();
             int KnapID = FindRetternesID(knapID);
             int i = 0;
@@ -491,6 +525,13 @@ namespace WPF_1.Semester_Eksamsprojekt
             {
                 return null;
             }
+        }
+        public Retter OpretRet(string Navn, int KategoriID, double Pris, string KategoriIndhold, bool erFærdig)
+        {
+            Retter retter = new Retter(Navn, KategoriID, Pris, KategoriIndhold, erFærdig);
+
+
+            return retter;
         }
     } 
 }

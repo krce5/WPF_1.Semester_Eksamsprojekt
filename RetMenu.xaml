@@ -19,15 +19,15 @@
         <Label Content="Menu" HorizontalAlignment="Left" Margin="200,21,0,0" VerticalAlignment="Top" FontSize="16" Width="214"/>
         <Button x:Name="KnapTilføj" Content="Tilføj" HorizontalAlignment="Left" Margin="576,379,0,0" VerticalAlignment="Top" Width="138" Height="26" Click="KnapTilføj_Click"/>
         <Button x:Name="KnapFjern" Content="Fjern" HorizontalAlignment="Left" Margin="200,397,0,0" VerticalAlignment="Top" Width="275" Height="27"/>
-        <Label x:Name="LblNavn" Content="Navn:" HorizontalAlignment="Left" Height="32" Margin="544,94,0,0" VerticalAlignment="Top" Width="94"/>
+        <Label x:Name="LblNavn" Content="Navn:" HorizontalAlignment="Left" Height="32" Margin="543,36,0,0" VerticalAlignment="Top" Width="94"/>
         <Label x:Name="LblBeskrivelse" Content="Beskrivelse:
-               :" HorizontalAlignment="Left" Height="32" Margin="516,130,0,0" VerticalAlignment="Top" Width="94"/>
-        <Label x:Name="LblKategori" Content="Kategori:" HorizontalAlignment="Left" Height="32" Margin="529,162,0,0" VerticalAlignment="Top" Width="94"/>
-        <TextBox x:Name="TxtNavn" HorizontalAlignment="Left" Height="28" Margin="591,96,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="138"/>
-        <TextBox x:Name="TxtBeskrivelse" HorizontalAlignment="Left" Height="28" Margin="591,131,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="138"/>
-        <TextBox x:Name="TxtKategori" HorizontalAlignment="Left" Height="28" Margin="591,164,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="138"/>
-        <Label x:Name="LblPris" Content="Pris:" HorizontalAlignment="Left" Height="32" Margin="563,340,0,0" VerticalAlignment="Top" Width="63"/>
-        <TextBox x:Name="TxtNavn_Copy2" HorizontalAlignment="Left" Height="28" Margin="591,340,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="49" RenderTransformOrigin="0.5,0.5">
+               :" HorizontalAlignment="Left" Height="32" Margin="515,72,0,0" VerticalAlignment="Top" Width="94"/>
+        <Label x:Name="LblKategori" Content="Kategori:" HorizontalAlignment="Left" Height="32" Margin="528,104,0,0" VerticalAlignment="Top" Width="94"/>
+        <TextBox x:Name="TxtNavn" HorizontalAlignment="Left" Height="28" Margin="590,38,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="138"/>
+        <TextBox x:Name="TxtBeskrivelse" HorizontalAlignment="Left" Height="28" Margin="590,72,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="138"/>
+        <TextBox x:Name="TxtKategori" HorizontalAlignment="Left" Height="28" Margin="590,106,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="138"/>
+        <Label x:Name="LblPris" Content="Pris:" HorizontalAlignment="Left" Height="32" Margin="562,282,0,0" VerticalAlignment="Top" Width="63"/>
+        <TextBox x:Name="TxtPris" HorizontalAlignment="Left" Height="28" Margin="590,282,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="49" RenderTransformOrigin="0.5,0.5">
             <TextBox.RenderTransform>
                 <TransformGroup>
                     <ScaleTransform/>
@@ -37,14 +37,15 @@
                 </TransformGroup>
             </TextBox.RenderTransform>
         </TextBox>
-        <Label x:Name="LblDrik" Content="Drikkevare: 1" HorizontalAlignment="Left" Height="29" Margin="590,232,0,0" VerticalAlignment="Top" Width="94"/>
-        <Label x:Name="LblFisk" Content="Fisk: 4" HorizontalAlignment="Left" Height="29" Margin="689,232,0,0" VerticalAlignment="Top" Width="94"/>
-        <Label x:Name="LblSæson" Content="Sæson: 2" HorizontalAlignment="Left" Height="29" Margin="590,266,0,0" VerticalAlignment="Top" Width="94"/>
-        <Label x:Name="LblVegetar" Content="Vegetar: 5" HorizontalAlignment="Left" Height="29" Margin="684,271,0,0" VerticalAlignment="Top" Width="94"/>
-        <Label x:Name="LblKød_andre" Content="Kød/andet: 3" HorizontalAlignment="Left" Height="29" Margin="590,305,0,0" VerticalAlignment="Top" Width="94"/>
-        <Label x:Name="LblBørnemenu" Content="Børnemenu: 6" HorizontalAlignment="Left" Height="29" Margin="684,305,0,0" VerticalAlignment="Top" Width="94"/>
-        <Label x:Name="LblKategorier" Content="Kategorier:" HorizontalAlignment="Left" Height="29" Margin="590,205,0,0" VerticalAlignment="Top" Width="173"/>
+        <Label x:Name="LblDrik" Content="Drikkevare: 1" HorizontalAlignment="Left" Height="28" Margin="589,174,0,0" VerticalAlignment="Top" Width="94"/>
+        <Label x:Name="LblFisk" Content="Fisk: 4" HorizontalAlignment="Left" Height="28" Margin="688,174,0,0" VerticalAlignment="Top" Width="94"/>
+        <Label x:Name="LblSæson" Content="Sæson: 2" HorizontalAlignment="Left" Height="29" Margin="589,207,0,0" VerticalAlignment="Top" Width="94"/>
+        <Label x:Name="LblVegetar" Content="Vegetar: 5" HorizontalAlignment="Left" Height="29" Margin="683,212,0,0" VerticalAlignment="Top" Width="94"/>
+        <Label x:Name="LblKød_andre" Content="Kød/andet: 3" HorizontalAlignment="Left" Height="30" Margin="589,246,0,0" VerticalAlignment="Top" Width="94"/>
+        <Label x:Name="LblBørnemenu" Content="Børnemenu: 6" HorizontalAlignment="Left" Height="30" Margin="683,246,0,0" VerticalAlignment="Top" Width="94"/>
+        <Label x:Name="LblKategorier" Content="Kategorier:" HorizontalAlignment="Left" Height="30" Margin="589,146,0,0" VerticalAlignment="Top" Width="173"/>
         <Button x:Name="KnapTilbage" Content="Tilbage" HorizontalAlignment="Left" Height="23" Margin="24,20,0,0" VerticalAlignment="Top" Width="88"/>
+        <Label x:Name="LblBesked" Content="" HorizontalAlignment="Left" Height="30" Margin="489,338,0,0" VerticalAlignment="Top" Width="288"/>
 
     </Grid>
 </Window>

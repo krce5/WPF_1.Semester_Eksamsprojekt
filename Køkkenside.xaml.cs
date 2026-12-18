@@ -35,7 +35,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             this.bestilling = bestilling;
             this.bestillingsSide = bestillingside;
             ListBoxSeBord.ItemsSource = restaurant.ListeBord;
-            
+            MessageBox.Show(restaurant.ListeRetter.Count.ToString());
         }
 
         private void KnapLogUd_Click(object sender, RoutedEventArgs e) 

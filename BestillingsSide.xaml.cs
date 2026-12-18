@@ -32,21 +32,6 @@ namespace WPF_1.Semester_Eksamsprojekt
 
             //kategorier
             //Drikkervarer = 1, Sæson = 2, Kød uden fisk = 3, Fisk = 4, Vegetar = 5, Børnevenlige = 6,
-
-            Retter r1 = new Retter { kategoriID= 1, navn="Coca cola zero", indhold="Lækkert sukkerfri læskedrink", pris= 40 };
-            Retter r2 = new Retter { kategoriID = 5, navn = "Hosomaki", indhold = "Hosomaki sushi uden fisk", pris = 0 };
-            Retter r3 = new Retter { kategoriID = 6, navn = "Pølser med pomfritter", indhold = "2 små pølser og pomfritter i børnestørrelset", pris = 0 };
-            Retter r4 = new Retter { kategoriID = 2, navn = "Pho Bo Suppe", indhold = "Vietnamesisk nudel suppe med langtidskogt fond, oksekød og oksekødskugler. Serveres med frisk grønt og urter.", pris = 0 };
-            Retter r5 = new Retter { kategoriID = 3, navn = "Uramaki Savory Bite", indhold = "Crispy chicken med agurk, purløg, chilli mayo, teriyaki & kimchi-sesam", pris = 0 };
-            Retter r6 = new Retter { kategoriID = 4, navn = "Nudler med tofu og rejer", indhold = "Friske grønt, teriyaki sovs og edamame bønner.", pris = 0 };
-
-            restaurant.ListeRetter.Add(r1);
-            restaurant.ListeRetter.Add(r2);
-            restaurant.ListeRetter.Add(r3);
-            restaurant.ListeRetter.Add(r4);
-            restaurant.ListeRetter.Add(r5);
-            restaurant.ListeRetter.Add(r6);
-
             ListBoxMenu.ItemsSource = restaurant.ListeRetter;
 
         }

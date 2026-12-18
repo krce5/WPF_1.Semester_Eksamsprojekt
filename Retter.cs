@@ -14,6 +14,16 @@ namespace WPF_1.Semester_Eksamsprojekt
         public double pris;
         public bool erFærdig = false;
 
+        public Retter(string Navn, int KategoriID, double Pris, string kategoriIndhold, bool erFærdig)
+        {
+            this.navn = Navn;
+            this.kategoriID = KategoriID;
+            this.pris = Pris;
+            this.indhold = kategoriIndhold;
+            this.erFærdig = erFærdig;
+
+        }
+
         public override string ToString()
         {
             return navn + "; " + pris + " kr" + "\n" +
