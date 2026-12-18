@@ -89,10 +89,13 @@ namespace WPF_1.Semester_Eksamsprojekt
         private void KnapTilføj_Click(object sender, RoutedEventArgs e)
         {
             Retter valgteRet = (Retter) ListBoxMenu.SelectedItem;
-            ListeAktuelleRetter.Add(valgteRet);
-            ListBoxBOversigt.ItemsSource = null;
-            ListBoxBOversigt.ItemsSource = ListeAktuelleRetter;
-            LblBesked2.Content = null;
+            if (valgteRet != null)
+            {
+                ListeAktuelleRetter.Add(valgteRet);
+                ListBoxBOversigt.ItemsSource = null;
+                ListBoxBOversigt.ItemsSource = ListeAktuelleRetter;
+                LblBesked2.Content = null;
+            }
         }
 
         private void KnapFjern_Click(object sender, RoutedEventArgs e)

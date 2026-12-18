@@ -13,7 +13,7 @@ namespace WPF_1.Semester_Eksamsprojekt
         public bool ledig;
         public override string ToString()
         {
-            return "Bord " + bordNr;
+                return "Bord " + bordNr + " - bordet er tom: " + ledig;
         }
     }
 }

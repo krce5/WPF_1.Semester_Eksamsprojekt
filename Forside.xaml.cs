@@ -43,20 +43,27 @@ namespace WPF_1.Semester_Eksamsprojekt
             string kundensBordNr = TXTBordNr.Text;
             string AntalBørn = TXTAntalBørn.Text;
             string AntalVoksne = TXTAntalVoksne.Text;
-            
-            //bool bestillingBegyndt = restaurant.StartBestilling(AntalVoksne, AntalBørn, kundensBordNr);
-            Bestilling bestilling = restaurant.StartBestilling(AntalVoksne, AntalBørn, kundensBordNr);
 
-            if(bestilling != null)
+            if (kundensBordNr == "" || AntalVoksne == "" || AntalBørn == "" )
             {
-                restaurant.GemBestillingerSomTxt2();
-                BestillingsSide bestillingsSide = new BestillingsSide(restaurant, bestilling);
-                bestillingsSide.Show();
-                this.Close();    
+                LBLPriser.Content = "Udfyld alle felter.";
             }
             else
             {
-                LBLPriser.Content = "putrhtrjhhha";
+                //bool bestillingBegyndt = restaurant.StartBestilling(AntalVoksne, AntalBørn, kundensBordNr);
+                Bestilling bestilling = restaurant.StartBestilling(AntalVoksne, AntalBørn, kundensBordNr);
+
+                if (bestilling != null)
+                {
+                    restaurant.GemBestillingerSomTxt2();
+                    BestillingsSide bestillingsSide = new BestillingsSide(restaurant, bestilling);
+                    bestillingsSide.Show();
+                    this.Close();
+                }
+                else
+                {
+                    LBLPriser.Content = "Bordet er optaget. Prøv en anden.";
+                }
             }
         }
 

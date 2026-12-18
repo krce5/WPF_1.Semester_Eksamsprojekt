@@ -223,7 +223,7 @@
                 </Style>
             </Button.Style>
         </Button>
-        <Label x:Name="LblRengøring" Content="Bordets status:" HorizontalAlignment="Left" Margin="48,436,0,0" VerticalAlignment="Top" Width="213" Height="33" Grid.Column="1"/>
+        <Label x:Name="LblRengøring" Content="" HorizontalAlignment="Left" Margin="48,436,0,0" VerticalAlignment="Top" Width="213" Height="33" Grid.Column="1"/>
         <Button x:Name="KnapRengøring" Content="Rengjort" HorizontalAlignment="Left" Margin="48,464,0,0" VerticalAlignment="Top" Height="37" Width="180"  Grid.Column="1" Click="KnapRengøring_Click" />
         <ListBox x:Name="ListBoxTest" Grid.Column="1" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="48,130,75,355"/>
         <Label Content="Bestilling" HorizontalAlignment="Left" Margin="48,104,0,0" VerticalAlignment="Top" Width="403" Grid.Column="1" FontSize="12"/>
