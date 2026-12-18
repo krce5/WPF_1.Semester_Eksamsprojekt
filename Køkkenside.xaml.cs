@@ -48,8 +48,20 @@ namespace WPF_1.Semester_Eksamsprojekt
         private void KnapVisRetter_Click(object sender, RoutedEventArgs e) 
         {
             Bord valgteBord = (Bord)ListBoxSeBord.SelectedItem;
-            ListeRetterKlar = restaurant.VisIkkeFærdigeRetter(valgteBord.bordNr);
-            ListBoxRetter.ItemsSource = ListeRetterKlar;
+            string valgteBordNr = Convert.ToString(valgteBord.bordNr);
+            bool erBordOptaget = restaurant.TjekBordLedighed(valgteBordNr);
+            if (erBordOptaget == false)
+            {
+                ListeRetterKlar = restaurant.VisIkkeFærdigeRetter(valgteBord.bordNr);
+                ListBoxRetter.ItemsSource = null;
+                ListBoxRetter.ItemsSource = ListeRetterKlar;
+                LblBesked.Content = null;
+            }
+            else
+            {
+                LblBesked.Content = "Bordet er tom.";
+                ListBoxRetter.ItemsSource = null;
+            }
         }
 
         private void KnapMærkerSomFærdig_Click(object sender, RoutedEventArgs e)

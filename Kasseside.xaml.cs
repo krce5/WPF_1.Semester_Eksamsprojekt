@@ -21,8 +21,8 @@ namespace WPF_1.Semester_Eksamsprojekt
     public partial class Kasseside : Window
     {
         private Restaurant restaurant;
-       public List<Bestilling> ListTest = new List<Bestilling>();
-        bool acceptereBetaling = false;
+        public List<Bestilling> ListTest = new List<Bestilling>();
+        
         public Kasseside(Restaurant restaurant) //Tobias
         {
             InitializeComponent();
@@ -36,7 +36,6 @@ namespace WPF_1.Semester_Eksamsprojekt
             HentBestillingTilBetal(knapNr);
         }
    
-
         private void KnapBord2_Click(object sender, RoutedEventArgs e)
         {
             string knapNr = "2";
@@ -137,6 +136,7 @@ namespace WPF_1.Semester_Eksamsprojekt
         }
 
         string valgtBordNr = "";
+        bool acceptereBetaling = false;
         public void VisBestilling(string knapNr) //Maren / Bastian
         {
             double TotalBeløb;
@@ -146,11 +146,14 @@ namespace WPF_1.Semester_Eksamsprojekt
             // Rydder oplysningerne fra det forrige bord, før det nye bord vises.
             ListBoxKasse.ItemsSource = null;
             LblSamletPris.Content = null;
+            LblBesked.Content = null;
+            LblRengøring.Content = null;
+          
 
             bool ledig = restaurant.TjekBordLedighed(knapNr);
             if(ledig)
             {
-                status = "Bord: " + knapNr + "; Status: ledig";
+                status = "Bord: " + knapNr + " - bordet er ledig";
                 CarlosSHjælpeKasse.Content = status;
             }
            
@@ -164,7 +167,7 @@ namespace WPF_1.Semester_Eksamsprojekt
                     TotalBeløb = restaurant.UdregnPris(bestilling.bestillingsNr);
                     if (bestilling != null)
                     {
-                        status = "Bord: " + knapNr + "   Status: Optaget";
+                        status = "Bord: " + knapNr + " - bordet er optaget";
                         CarlosSHjælpeKasse.Content = status + "\n" +
                             "Voksne: " + bestilling.antalVoksne + " Børn: " + bestilling.antalBørn + "\n" +
                             "Tid tilbage: " + bestilling.TidTilbage();
@@ -179,7 +182,7 @@ namespace WPF_1.Semester_Eksamsprojekt
                 }
                 else
                 {
-                    status = "Bord: " + knapNr + "   Status: Optaget";
+                    status = "Bord: " + knapNr + "  - bordet er ledig";
                     CarlosSHjælpeKasse.Content = status;
                 }
             }
@@ -206,6 +209,8 @@ namespace WPF_1.Semester_Eksamsprojekt
                 MessageBox.Show(
                 "Antal bestillinger: " +
                 restaurant.ListeBestilling.Count);
+                LblBesked.Content = null;
+
                 if (valgtBestilling.bord != null)
                 {
                     CarlosSHjælpeKasse.Content = "Bord: " + valgtBestilling.bord.bordNr + " Status: optaget";
@@ -291,12 +296,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             {
                 LblRengøring.Content = "Bestilling er ikke betalt.";
                 LblRengøring.Foreground = Brushes.Red;
-
             }
-
-            
         }
-
-
     }
 }
