@@ -16,7 +16,10 @@ namespace WPF_1.Semester_Eksamsprojekt //Maren
         public double totalBeløb;
         public bool erBetalt = false;
 
-
+        public override string ToString()
+        {
+            return "Bestilling: " + bestillingsNr;
+        }
         public List<Retter> ListeBestilteRetter = new List<Retter>();
 
         public DateTime startTid = DateTime.Now; 

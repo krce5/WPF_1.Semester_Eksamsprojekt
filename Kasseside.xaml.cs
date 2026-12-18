@@ -22,6 +22,7 @@ namespace WPF_1.Semester_Eksamsprojekt
     {
         private Restaurant restaurant;
        public List<Bestilling> ListTest = new List<Bestilling>();
+        bool acceptereBetaling = false;
         public Kasseside(Restaurant restaurant) //Tobias
         {
             InitializeComponent();
@@ -81,7 +82,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             if(ledig)
             {
                 status = "Bord: " + knapNr + "; Status: ledig";
-                LblBordStatus.Content = status;
+                CarlosSHjælpeKasse.Content = status;
             }
            
             else
@@ -94,7 +95,8 @@ namespace WPF_1.Semester_Eksamsprojekt
                     TotalBeløb = restaurant.UdregnPris(bestilling.bestillingsNr);
                     if (bestilling != null)
                     {
-                        LblBordStatus.Content = status + "\n" +
+                        status = "Bord: " + knapNr + "   Status: Optaget";
+                        CarlosSHjælpeKasse.Content = status + "\n" +
                             "Voksne: " + bestilling.antalVoksne + " Børn: " + bestilling.antalBørn + "\n" +
                             "Tid tilbage: " + bestilling.TidTilbage();
 
@@ -104,12 +106,16 @@ namespace WPF_1.Semester_Eksamsprojekt
                     }
                     else
                     {
-                        LblBordStatus.Content = status;
+                        CarlosSHjælpeKasse.Content = status;
 
                     }
                 }
-                status = "Bord: " + knapNr + " Status: optaget ";
-                LblBordStatus.Content = status;
+                else
+                {
+                    status = "Bord: " + knapNr + "   Status: Optaget";
+                    CarlosSHjælpeKasse.Content = status;
+
+                }
             }
         }
 
@@ -123,8 +129,9 @@ namespace WPF_1.Semester_Eksamsprojekt
                 return;
             }
 
-            bool accepterbestilling = restaurant.AcceptereBetaling(valgtBestilling.bestillingsNr);
-            if (accepterbestilling)
+            //bool accepterbestilling = restaurant.AcceptereBetaling(valgtBestilling.bestillingsNr);
+            acceptereBetaling = restaurant.AcceptereBetaling(valgtBestilling.bestillingsNr);
+            if (acceptereBetaling)
             {
                 // Fjerner den betalte bestilling fra kasselistens visning.
                 ListTest.Remove(valgtBestilling);
@@ -134,7 +141,7 @@ namespace WPF_1.Semester_Eksamsprojekt
                 restaurant.ListeBestilling.Count);
                 if (valgtBestilling.bord != null)
                 {
-                    LblBordStatus.Content = "Bord: " + valgtBestilling.bord.bordNr + " Status: optaget";
+                    CarlosSHjælpeKasse.Content = "Bord: " + valgtBestilling.bord.bordNr + " Status: optaget";
                     LblRengøring.Content = "Bordet skal rengøres";
                 }
                 LblSamletPris.Content = null;
@@ -190,23 +197,35 @@ namespace WPF_1.Semester_Eksamsprojekt
 
         private void KnapRengøring_Click(object sender, RoutedEventArgs e) //Maren
         {
-            if (valgtBordNr == "")
-            {
-                MessageBox.Show("Vælg et bord først.");
-                return;
-            }
-
+            //Bestilling valgtBestilling = (Bestilling)ListBoxTest.SelectedItem;
             Bord bord = restaurant.FindBord(valgtBordNr);
-            if (bord == null)
+            if(acceptereBetaling)
             {
-                MessageBox.Show("Bordet blev ikke fundet.");
-                return;
+                if (valgtBordNr == "")
+                {
+                    MessageBox.Show("Vælg et bord først.");
+                    return;
+                }
+                if (bord == null)
+                {
+                    MessageBox.Show("Bordet blev ikke fundet.");
+                    return;
+                }
+
+                //Ændre bordet fra optaget til ledigt, når rengøringen er udført.
+                bord.ledig = true;
+
+                CarlosSHjælpeKasse.Content = "Bord: " + valgtBordNr + "; Status: ledig";
+                LblRengøring.Content = "Bordet er rengjort";
+               // ListTest.Remove(valgtBestilling);
+            }
+            else
+            {
+                LblRengøring.Content = "Du kan ikke rengøre et bord uden de har betalt";
+
             }
 
-            //Ændre bordet fra optaget til ledigt, når rengøringen er udført.
-            bord.ledig = true;
-            LblBordStatus.Content = "Bord: " + valgtBordNr + "; Status: ledig";
-            LblRengøring.Content = "Bordet er rengjort";
+            
         }
     }
 }
