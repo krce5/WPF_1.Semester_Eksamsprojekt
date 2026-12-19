@@ -22,12 +22,12 @@ namespace WPF_1.Semester_Eksamsprojekt
         Bestilling bestilling;
         BestillingsSide bestillingsSide;
         public List<Retter> ListeRetterKlar = new List<Retter>();
-        public Køkkenside()
-        {
-            InitializeComponent();
-            this.restaurant = new Restaurant();
+        //public Køkkenside()
+        //{
+        //    InitializeComponent();
+        //    this.restaurant = new Restaurant();
            
-        }
+        //}
         public Køkkenside(Restaurant restaurant, Bestilling bestilling, BestillingsSide bestillingside)
         {
             InitializeComponent();
@@ -67,13 +67,12 @@ namespace WPF_1.Semester_Eksamsprojekt
         private void KnapMærkerSomFærdig_Click(object sender, RoutedEventArgs e)
         {
             Retter ValgteRet = (Retter)ListBoxRetter.SelectedItem;
-            if(ValgteRet != null)
+            if (ValgteRet != null)
             {
                 ValgteRet.erFærdig = true;
                 ListeRetterKlar.Remove(ValgteRet);
                 ListBoxRetter.ItemsSource = null;
                 ListBoxRetter.ItemsSource = ListeRetterKlar;
-
             }
         }
 
