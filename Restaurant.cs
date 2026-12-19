@@ -267,7 +267,6 @@ namespace WPF_1.Semester_Eksamsprojekt
 
         public int LogInd(string brugernavn, string adgangskode) //Maren
         {
-            //Medarbejder medarbejder = new Medarbejder();
             int svar = 0;
             string Brugernavn = brugernavn;
             string Adgangskode = adgangskode;
@@ -489,6 +488,8 @@ namespace WPF_1.Semester_Eksamsprojekt
                 if (bestilling.bord != null)
                 {
                     bestilling.bord.bestilling = null;
+                    bestilling.bord.skalRengøres = true;
+                    bestilling.bord.ledig = false;
                 }
 
                 // Fjern den betalte bestilling, så den ikke kan vises igen.
