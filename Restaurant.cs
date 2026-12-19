@@ -156,13 +156,13 @@ namespace WPF_1.Semester_Eksamsprojekt
             bestilling1.bord.bestilling = bestilling1; // 
            
             ListeBestilling.Add(bestilling1);
-                 MessageBox.Show(
-                   "Antal bestillinger: " +
-                   ListeBestilling.Count);
+                 //MessageBox.Show(
+                 //  "Antal bestillinger: " +
+                 //  ListeBestilling.Count);
             return bestilling1;
         }
 
-        public void GemBestillingerSomTxt2 () //kristine
+        public void GemBestillingerSomTxt2 () //Kristine
         {
             string filsti = Path.Combine(AppContext.BaseDirectory, "gemteBestilling2.txt"); //Fortæller hvor filen skal gemmes
 

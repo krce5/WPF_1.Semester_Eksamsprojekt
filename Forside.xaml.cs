@@ -32,7 +32,7 @@ namespace WPF_1.Semester_Eksamsprojekt
 
         }
 
-        public Forside(Restaurant restaurant) //kristine
+        public Forside(Restaurant restaurant) //Kristine
         {
             InitializeComponent();
             this.restaurant = restaurant; //her indlæser vi alt data, der er gemt i restaurant objektet

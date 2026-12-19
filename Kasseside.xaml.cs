@@ -211,9 +211,9 @@ namespace WPF_1.Semester_Eksamsprojekt
             {
                 ListTest.Remove(valgtBestilling);
 
-                MessageBox.Show(
-                "Antal bestillinger: " +
-                restaurant.ListeBestilling.Count);
+                //MessageBox.Show(
+                //"Antal bestillinger: " +
+                //restaurant.ListeBestilling.Count);
                 LblBesked.Content = null;
 
                 if (valgtBestilling.bord != null)

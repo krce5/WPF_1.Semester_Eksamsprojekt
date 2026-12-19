@@ -5,16 +5,16 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WPF_1.Semester_Eksamsprojekt"
         mc:Ignorable="d"
-        Title="Køkkenside" Height="450" Width="800">
+        Title="Køkkenside" Height="550" Width="1000">
     <Grid>
-        <ListBox x:Name="ListBoxSeBord" HorizontalAlignment="Left" Height="304" Margin="34,53,0,0" VerticalAlignment="Top" Width="197" d:ItemsSource="{d:SampleData ItemCount=5}"/>
-        <ListBox x:Name="ListBoxRetter" HorizontalAlignment="Left" Height="304" Margin="269,53,0,0" VerticalAlignment="Top" Width="197" d:ItemsSource="{d:SampleData ItemCount=5}"/>
-        <Label Content="Bestilte retter" HorizontalAlignment="Left" Height="38" Margin="269,12,0,0" VerticalAlignment="Top" Width="197" FontSize="18"/>
-        <Label Content="Borde" HorizontalAlignment="Left" Height="33" Margin="34,12,0,0" VerticalAlignment="Top" Width="197" FontSize="18"/>
-        <Button x:Name="KnapMærkerSomFærdig" Content="Mærker som færdig" HorizontalAlignment="Left" Height="38" Margin="269,368,0,0" VerticalAlignment="Top" Width="197" Click="KnapMærkerSomFærdig_Click"/>
-        <Button x:Name="KnapLogUd" Content="Log Ud" HorizontalAlignment="Left" Height="27" Margin="655,10,0,0" VerticalAlignment="Top" Width="135" Click="KnapLogUd_Click"/>
-        <Button x:Name="KnapRedigerMenu" Content="Rediger Menu" HorizontalAlignment="Left" Height="36" Margin="624,368,0,0" VerticalAlignment="Top" Width="148" Click="KnapRedigerMenu_Click"/>
-        <Label x:Name="LblBesked" Content="" HorizontalAlignment="Left" Height="37" Margin="509,187,0,0" VerticalAlignment="Top" Width="263" RenderTransformOrigin="0.42,0.246"/>
-        <Button x:Name="KnapVisRetter" Content="Vis Retter" HorizontalAlignment="Left" Height="36" Margin="34,368,0,0" VerticalAlignment="Top" Width="197" Click="KnapVisRetter_Click"/>
+        <ListBox x:Name="ListBoxSeBord" HorizontalAlignment="Left" Height="319" Margin="223,86,0,0" VerticalAlignment="Top" Width="213" d:ItemsSource="{d:SampleData ItemCount=5}"/>
+        <ListBox x:Name="ListBoxRetter" HorizontalAlignment="Left" Height="319" Margin="533,86,0,0" VerticalAlignment="Top" Width="213" d:ItemsSource="{d:SampleData ItemCount=5}"/>
+        <Label Content="Bestilte retter" HorizontalAlignment="Left" Height="38" Margin="533,51,0,0" VerticalAlignment="Top" Width="213" FontSize="18"/>
+        <Label Content="Borde" HorizontalAlignment="Left" Height="33" Margin="223,51,0,0" VerticalAlignment="Top" Width="213" FontSize="18"/>
+        <Button x:Name="KnapMærkerSomFærdig" Content="Mærker som færdig" HorizontalAlignment="Left" Height="38" Margin="541,425,0,0" VerticalAlignment="Top" Width="197" Click="KnapMærkerSomFærdig_Click"/>
+        <Button x:Name="KnapLogUd" Content="Log Ud" HorizontalAlignment="Left" Height="27" Margin="831,16,0,0" VerticalAlignment="Top" Width="135" Click="KnapLogUd_Click"/>
+        <Button x:Name="KnapRedigerMenu" Content="Rediger Menu" HorizontalAlignment="Left" Height="36" Margin="804,443,0,0" VerticalAlignment="Top" Width="148" Click="KnapRedigerMenu_Click"/>
+        <Label x:Name="LblBesked" Content="" HorizontalAlignment="Center" Height="37" Margin="0,468,0,0" VerticalAlignment="Top" Width="348" RenderTransformOrigin="0.42,0.246"/>
+        <Button x:Name="KnapVisRetter" Content="Vis Retter" HorizontalAlignment="Left" Height="36" Margin="231,427,0,0" VerticalAlignment="Top" Width="197" Click="KnapVisRetter_Click"/>
     </Grid>
 </Window>
