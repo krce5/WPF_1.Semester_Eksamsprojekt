@@ -11,6 +11,7 @@ namespace WPF_1.Semester_Eksamsprojekt
         public Bestilling bestilling;
         public int bordNr;
         public bool ledig;
+        public bool skalRengøres;
         public override string ToString()
         {
                 return "Bord " + bordNr + " - bordet er tom: " + ledig;
