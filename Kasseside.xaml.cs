@@ -65,7 +65,7 @@ namespace WPF_1.Semester_Eksamsprojekt
             HentBestillingTilBetal(knapNr);
         }
 
-        private void KnapBord6_Click(object sender, RoutedEventArgs e)
+        private void KnapBord6_Click(object sender, RoutedEventArgs e) // Tobias
         {
             string knapNr = "6";
             VisBestilling(knapNr);

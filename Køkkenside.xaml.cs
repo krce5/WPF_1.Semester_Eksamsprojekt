@@ -16,7 +16,7 @@ namespace WPF_1.Semester_Eksamsprojekt
     /// <summary>
     /// Interaction logic for Køkkenside.xaml
     /// </summary>
-    public partial class Køkkenside : Window
+    public partial class Køkkenside : Window // Tobias
     {
         private Restaurant restaurant;
         Bestilling bestilling;

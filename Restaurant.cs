@@ -550,7 +550,7 @@ namespace WPF_1.Semester_Eksamsprojekt
                 return null;
             }
         }
-        public Retter OpretRet(string Navn, int KategoriID, double Pris, string KategoriIndhold, bool erFærdig)
+        public Retter OpretRet(string Navn, int KategoriID, double Pris, string KategoriIndhold, bool erFærdig) // Tobias
         {
             Retter retter = new Retter(Navn, KategoriID, Pris, KategoriIndhold, erFærdig);
 
