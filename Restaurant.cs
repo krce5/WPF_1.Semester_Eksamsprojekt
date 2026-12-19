@@ -369,7 +369,17 @@ namespace WPF_1.Semester_Eksamsprojekt
                 int i = 0;
                 while (i < aktuelleRetter.Count)
                 {
-                    bestilling.ListeBestilteRetter.Add(aktuelleRetter[i]);
+                    //Vi opretter et nyt objekt, så ændringer i retten ikke påvirker menuen eller andre bestillinger.
+                    Retter ret = aktuelleRetter[i];
+                    Retter nyRet = new Retter(
+                        ret.navn,
+                        ret.kategoriID,
+                        ret.pris,
+                        ret.indhold,
+                        false
+                        );
+
+                    bestilling.ListeBestilteRetter.Add(nyRet);
                     i++;
                 }
                 svar = true;
@@ -505,6 +515,10 @@ namespace WPF_1.Semester_Eksamsprojekt
             List<Retter> ListHentRetterKlar = new List<Retter>();
             string BordNr = Convert.ToString(bordNr);
             Bord bord = FindBord(BordNr);
+            if(bord == null || bord.bestilling == null)
+            {
+                return ListHentRetterKlar;
+            }
             int bestillingsNr = bord.bestilling.bestillingsNr;
             Bestilling bestilling = HentBestilling(bestillingsNr);
             if(bestilling != null)
